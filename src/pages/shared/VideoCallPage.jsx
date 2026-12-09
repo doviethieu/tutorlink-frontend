@@ -93,7 +93,7 @@ export default function VideoCall() {
             <div style={styles.topControlBar}>
                 <div style={styles.roomBadge}>
                     <span style={styles.pulseDot}></span>
-                    PHÒNG HỌC REALTIME ĐANG BẬT · ID: <span style={{ color: '#C05A3E', fontWeight: '700' }}>{roomId}</span>
+                    PHÒNG HỌC REALTIME ĐANG BẬT · ID: <span style={{ color: 'var(--blue)', fontWeight: '700' }}>{roomId}</span>
                 </div>
                 <button type="button" onClick={leaveRoom} style={styles.btnExit}>
                     🚪 Rời Phòng Học
@@ -130,7 +130,7 @@ const styles = {
   videoContainer: { 
     width: '100vw', 
     height: '100vh', 
-    backgroundColor: '#FAF7F0', // Màu Slate Dark chủ đạo của hệ thống
+    backgroundColor: 'var(--surface)', // Màu Slate Dark chủ đạo của hệ thống
     display: 'flex',
     flexDirection: 'column',
     overflow: 'hidden', // Khử hoàn toàn thanh cuộn răng cưa của trình duyệt
@@ -139,7 +139,7 @@ const styles = {
   topControlBar: {
     position: 'relative',
     backgroundColor: '#FFFFFF',
-    borderBottom: '1px solid #E7DED2',
+    borderBottom: '1px solid var(--line)',
     padding: '12px 24px',
     display: 'flex',
     justifyContent: 'space-between',
@@ -148,7 +148,7 @@ const styles = {
     pointerEvents: 'auto'
   },
   roomBadge: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '13px',
     fontWeight: '600',
     display: 'flex',
@@ -167,7 +167,7 @@ const styles = {
     position: 'relative',
     zIndex: 10001,
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    color: '#f87171',
+    color: 'var(--danger)',
     border: '1px solid rgba(239, 68, 68, 0.2)',
     padding: '6px 14px',
     borderRadius: '6px',
@@ -179,7 +179,7 @@ const styles = {
   sdkZone: { 
     width: '100%', 
     flex: 1,
-    backgroundColor: '#FAF7F0'
+    backgroundColor: 'var(--surface)'
   },
   missingConfig: {
     flex: 1,
@@ -187,18 +187,18 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    color: '#1E293B',
+    color: 'var(--ink)',
     padding: '24px',
     textAlign: 'center'
   },
   missingTitle: {
     margin: '0 0 10px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '24px'
   },
   missingText: {
     margin: '0 0 18px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     maxWidth: '560px',
     lineHeight: 1.6
   },

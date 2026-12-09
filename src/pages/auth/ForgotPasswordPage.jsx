@@ -41,12 +41,12 @@ export default function QuenMatKhau() {
   // -------------------------------------------------------------
   if (submitted) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
+      <div className="tl-auth-content">
+        <div className="tl-auth-card">
           <div style={styles.iconContainer}>📬</div>
           <h1 style={styles.title}>Kiểm tra hộp thư!</h1>
           <p style={styles.subtitle}>
-            Nếu địa chỉ email <span style={{ color: '#C05A3E', fontWeight: '700' }}>{email}</span> tồn tại trên TutorLink, một liên kết đặt lại mật khẩu đã được gửi đi thành công.
+            Nếu địa chỉ email <span style={{ color: 'var(--blue)', fontWeight: '700' }}>{email}</span> tồn tại trên TutorLink, một liên kết đặt lại mật khẩu đã được gửi đi thành công.
           </p>
           
           <div style={styles.warningContainer}>
@@ -63,7 +63,7 @@ export default function QuenMatKhau() {
               onClick={() => { setSubmitted(false); setEmail(''); }} 
               style={styles.linkButton}
             >
-              Chưa nhận được email? <span style={{ color: '#C05A3E', fontWeight: '700' }}>Gửi lại yêu cầu</span>
+              Chưa nhận được email? <span style={{ color: 'var(--blue)', fontWeight: '700' }}>Gửi lại yêu cầu</span>
             </button>
           </div>
         </div>
@@ -75,8 +75,8 @@ export default function QuenMatKhau() {
   // GIAO DIỆN 2: FORM NHẬP EMAIL BAN ĐẦU
   // -------------------------------------------------------------
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
+    <div className="tl-auth-content">
+      <div className="tl-auth-card">
         <div style={{ marginBottom: '28px' }}>
           <h1 style={styles.title}>Quên mật khẩu?</h1>
           <p style={styles.subtitle}>Nhập email tài khoản của bạn, hệ thống sẽ gửi một liên kết đặt lại mật khẩu bảo mật trong giây lát.</p>
@@ -102,10 +102,10 @@ export default function QuenMatKhau() {
             disabled={loading} 
             style={{
               ...styles.buttonPrimary,
-              backgroundColor: loading ? '#E7DED2' : '#C05A3E',
-              color: loading ? '#8A7D72' : '#FAF7F0',
+              backgroundColor: loading ? 'var(--line)' : 'var(--blue)',
+              color: loading ? 'var(--muted)' : 'var(--surface)',
               cursor: loading ? 'not-allowed' : 'pointer',
-              boxShadow: loading ? 'none' : '0 4px 14px rgba(192, 90, 62, 0.2)'
+              boxShadow: loading ? 'none' : '0 4px 14px rgba(var(--blue-rgb), 0.2)'
             }}
           >
             {loading ? '⏳ Đang truyền tải dữ liệu...' : '🚀 Gửi liên kết đặt lại mật khẩu'}
@@ -113,7 +113,7 @@ export default function QuenMatKhau() {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '28px', marginBottom: 0 }}>
-          <Link to="/login" style={{ color: '#5F6B7A', textDecoration: 'none', fontWeight: '700', fontSize: '14px', transition: 'color 0.2s' }}>
+          <Link to="/login" style={{ color: 'var(--muted)', textDecoration: 'none', fontWeight: '700', fontSize: '14px', transition: 'color 0.2s' }}>
             ← Quay lại đăng nhập
           </Link>
         </p>
@@ -126,27 +126,6 @@ export default function QuenMatKhau() {
 // 🛠️ HỆ THỐNG PRESET CSS INLINE LUXURY ĐỒNG BỘ SLATE PREMIUM 
 // -------------------------------------------------------------
 const styles = {
-  container: {
-    backgroundColor: '#FAF7F0', // Đưa về nền tối mượt mà đồng bộ với Profile/LichRanh
-    minHeight: '100vh',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontFamily: "'Inter', sans-serif",
-    padding: '24px',
-    boxSizing: 'border-box'
-  },
-  card: {
-    backgroundColor: '#FFFFFF', // Chuyển từ màu cổ vịt cũ về Deep Slate sang trọng
-    borderRadius: '16px',
-    padding: '40px 32px',
-    width: '100%',
-    maxWidth: '440px',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
-    border: '1px solid #E7DED2',
-    color: '#1E293B',
-    boxSizing: 'border-box'
-  },
   iconContainer: {
     fontSize: '48px',
     textAlign: 'center',
@@ -158,12 +137,12 @@ const styles = {
     fontWeight: '800',
     textAlign: 'center',
     margin: '0 0 10px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: {
     fontSize: '14px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textAlign: 'center',
     lineHeight: '1.6',
     margin: 0
@@ -176,7 +155,7 @@ const styles = {
     marginTop: '16px'
   },
   warningText: {
-    color: '#f87171',
+    color: 'var(--danger)',
     fontSize: '13px',
     margin: 0,
     textAlign: 'center',
@@ -191,23 +170,23 @@ const styles = {
   label: {
     fontWeight: '700',
     fontSize: '13px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '0.3px'
   },
   input: {
     width: '100%',
     padding: '12px 16px',
     borderRadius: '8px',
-    border: '1px solid #E7DED2',
-    backgroundColor: '#FAF7F0',
-    color: '#1E293B',
+    border: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--ink)',
     fontSize: '14.5px',
     outline: 'none',
     boxSizing: 'border-box',
     transition: 'border-color 0.2s'
   },
   errorText: {
-    color: '#f87171',
+    color: 'var(--danger)',
     fontSize: '13px',
     margin: '4px 0 0 0',
     fontWeight: '600'
@@ -226,8 +205,8 @@ const styles = {
     width: '100%',
     padding: '12px',
     backgroundColor: 'transparent',
-    color: '#1E293B',
-    border: '1px solid #7C6F64',
+    color: 'var(--ink)',
+    border: '1px solid var(--muted)',
     borderRadius: '8px',
     fontSize: '14px',
     fontWeight: '700',
@@ -237,7 +216,7 @@ const styles = {
   linkButton: {
     background: 'none',
     border: 'none',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     cursor: 'pointer',
     fontSize: '13.5px',
     fontWeight: '500',

@@ -16,7 +16,7 @@ export const Input = React.forwardRef(({ className, type = 'text', ...props }, r
       'focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10',
       'disabled:cursor-not-allowed disabled:opacity-50',
       // Đồng bộ mượt mà với Dark Mode
-      'dark:border-gray-800 dark:bg-gray-950 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/10',
+      'dark:border-gray-800',
       className
     )}
     {...props}

@@ -53,7 +53,7 @@ function ProtectedRoute({ children }) {
   const hasHydrated = useAuthStore((state) => state.hasHydrated);
 
   if (!hasHydrated && localStorage.getItem('tutorlink-auth')) {
-    return <div style={{ color: '#C05A3E', padding: '20px', backgroundColor: '#FAF7F0', minHeight: '100vh' }}>🔄 Đang đồng bộ phiên đăng nhập TutorLink...</div>;
+    return <div style={{ color: 'var(--blue)', padding: '20px', backgroundColor: 'var(--surface)', minHeight: '100vh' }}>🔄 Đang đồng bộ phiên đăng nhập TutorLink...</div>;
   }
 
   if (!token) {
@@ -82,7 +82,7 @@ function RequireRole({ roles, children }) {
   const hasHydrated = useAuthStore((state) => state.hasHydrated);
 
   if (!hasHydrated && localStorage.getItem('tutorlink-auth')) {
-    return <div style={{ color: '#C05A3E', padding: '20px', backgroundColor: '#FAF7F0', minHeight: '100vh' }}>🔄 Đang đồng bộ phiên đăng nhập TutorLink...</div>;
+    return <div style={{ color: 'var(--blue)', padding: '20px', backgroundColor: 'var(--surface)', minHeight: '100vh' }}>🔄 Đang đồng bộ phiên đăng nhập TutorLink...</div>;
   }
 
   if (!token) return <Navigate to="/login" replace />;
@@ -100,19 +100,19 @@ function RequireRole({ roles, children }) {
 // =========================================================================
 function AppDashboardLayout() {
   return (
-    <div style={{ display: 'flex', minHeight: '90vh', backgroundColor: '#FAF7F0' }}>
-      <div style={{ width: '260px', backgroundColor: '#FFFFFF', borderRight: '1px solid #E7DED2', padding: '20px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-        <h3 style={{ color: '#C05A3E', fontSize: '14px', textTransform: 'uppercase', marginBottom: '10px', fontWeight: 'bold', letterSpacing: '0.5px' }}>Bảng điều khiển</h3>
+    <div className="tl-dashboard-layout" style={{ display: 'flex', minHeight: '90vh', backgroundColor: 'var(--surface)' }}>
+      <div style={{ width: '260px', backgroundColor: '#FFFFFF', borderRight: '1px solid var(--line)', padding: '20px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+        <h3 style={{ color: 'var(--blue)', fontSize: '14px', textTransform: 'uppercase', marginBottom: '10px', fontWeight: 'bold', letterSpacing: '0.5px' }}>Bảng điều khiển</h3>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <li><Link to="/dashboard" style={styles.sidebarLink}>📅 Tổng quan (Dashboard)</Link></li>
-          <li><Link to="/tutor/register" style={{...styles.sidebarLink, color: '#f1c40f', border: '1px dashed rgba(241, 196, 15, 0.3)', backgroundColor: 'rgba(241, 196, 15, 0.05)'}}>📝 Đăng ký làm Gia sư</Link></li>
+          <li><Link to="/tutor/register" style={{...styles.sidebarLink, color: 'var(--blue)', border: '1px solid var(--line)', backgroundColor: 'var(--tint)'}}>📝 Đăng ký làm Gia sư</Link></li>
           <li><Link to="/bookings" style={styles.sidebarLink}>⏰ Lịch học của bạn</Link></li>
           <li><Link to="/favorites" style={styles.sidebarLink}>💖 Gia sư tâm đắc</Link></li>
           <li><Link to="/chat" style={styles.sidebarLink}>💬 Tin nhắn (Trang Chat)</Link></li>
           <li><Link to="/profile" style={styles.sidebarLink}>👤 Hồ sơ cá nhân</Link></li>
         </ul>
 
-        <h3 style={{ color: '#2ecc71', fontSize: '14px', textTransform: 'uppercase', margin: '25px 0 10px 0', fontWeight: 'bold', letterSpacing: '0.5px' }}>Góc Gia Sư</h3>
+        <h3 style={{ color: 'var(--blue)', fontSize: '14px', textTransform: 'uppercase', margin: '25px 0 10px 0', fontWeight: 'bold', letterSpacing: '0.5px' }}>Góc Gia Sư</h3>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <li><Link to="/tutor/panel" style={styles.sidebarLink}>💼 Trung tâm gia sư</Link></li>
           <li><Link to="/tutor/availability" style={styles.sidebarLink}>📆 Cài đặt lịch rảnh</Link></li>
@@ -121,7 +121,7 @@ function AppDashboardLayout() {
         </ul>
       </div>
 
-      <div style={{ flex: 1, padding: '24px', overflowY: 'auto', backgroundColor: '#FAF7F0' }}>
+      <div style={{ flex: 1, padding: '24px', overflowY: 'auto', backgroundColor: 'var(--surface)' }}>
         <Outlet /> 
       </div>
     </div>
@@ -132,7 +132,6 @@ function AppDashboardLayout() {
 // 🚀 2. LUỒNG COMPONENT CHÍNH APP
 // =========================================================================
 function App() {
-  const [tuKhoa, setTuKhoa] = useState("");
   const [gioHang, setGioHang] = useState([]);
   const navigate = useNavigate(); 
   const [allTutors, setAllTutors] = useState([]);
@@ -201,10 +200,10 @@ function App() {
   };
 
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', backgroundColor: '#FAF7F0', minHeight: '100vh' }}>
-      <Navbar setTuKhoa={setTuKhoa} soLuongGioHang={gioHang.length} />
+    <div style={{ fontFamily: 'Arial, sans-serif', backgroundColor: 'var(--surface)', minHeight: '100vh' }}>
+      <Navbar />
       <Routes>
-        <Route path="/" element={<TrangChu tuKhoa={tuKhoa} handleDatLich={handleDatLich} />} />
+        <Route path="/" element={<TrangChu />} />
         <Route path="/giohang" element={<GioHang gioHang={gioHang} xoaKhoiGioHang={xoaKhoiGioHang} thanhToanThanhCong={thanhToanThicheng} />} />
         
         <Route path="/login" element={<AuthLayout><DangNhap /></AuthLayout>} />
@@ -247,7 +246,7 @@ function App() {
 }
 
 const styles = {
-  sidebarLink: { display: 'block', color: '#1E293B', textDecoration: 'none', padding: '10px 14px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', transition: 'all 0.2s', backgroundColor: 'rgba(255,255,255,0.02)' }
+  sidebarLink: { display: 'block', color: 'var(--ink)', textDecoration: 'none', padding: '10px 14px', borderRadius: '8px', fontSize: '14px', fontWeight: '500', transition: 'all 0.2s', backgroundColor: 'rgba(255,255,255,0.02)' }
 };
 
 export default App;

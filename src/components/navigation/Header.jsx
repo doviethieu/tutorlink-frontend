@@ -56,29 +56,29 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/95 transition-colors">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md transition-colors">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         
-        {/* Logo Thương Hiệu EduMatch */}
+        {/* Logo Thương Hiệu TutorLink */}
         <Link
           to="/"
           className="group flex items-center gap-3 text-lg font-semibold tracking-tight"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-[#C05A3E] text-[#FAF7F0] shadow-sm transition group-hover:bg-[#A94730]">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--blue)] text-[var(--surface)] shadow-sm transition group-hover:bg-[var(--blue-hover)]">
             <GraduationCap className="h-5 w-5" />
           </span>
-          <span className="font-bold text-gray-900 dark:text-gray-100">
-            Edu<span className="text-[#C05A3E] dark:text-[#C05A3E]">Match</span>
+          <span className="font-bold text-gray-900">
+            Tutor<span className="text-[var(--blue)]">Link</span>
           </span>
         </Link>
 
         {/* Thanh Điều Hướng Menu Chính (Desktop) */}
-        <nav className="hidden items-center gap-1 rounded-full border border-gray-200 bg-gray-50/70 p-1 md:flex dark:border-gray-800 dark:bg-gray-900/70">
+        <nav className="hidden items-center gap-1 rounded-full border border-gray-200 bg-gray-50/70 p-1 md:flex">
           <Link
             to="/dashboard"
             className={cn(
-              'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-gray-500 transition hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100',
-              pathname === '/dashboard' && 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-gray-100',
+              'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-gray-500 transition hover:bg-white hover:text-gray-900',
+              pathname === '/dashboard' && 'bg-white text-gray-900 shadow-sm',
             )}
           >
             <LayoutDashboard className="h-4 w-4" />
@@ -94,8 +94,8 @@ export function Header() {
                   key={href}
                   to={resolvedHref}
                   className={cn(
-                    'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-gray-500 transition hover:bg-white hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100',
-                    pathname?.startsWith(resolvedHref) && 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-gray-100',
+                    'inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold text-gray-500 transition hover:bg-white hover:text-gray-900',
+                    pathname?.startsWith(resolvedHref) && 'bg-white text-gray-900 shadow-sm',
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -115,10 +115,10 @@ export function Header() {
                 <DropdownMenu.Trigger asChild>
                   <button
                     type="button"
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white pl-1.5 pr-3 transition shadow-sm hover:border-blue-500/30 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-gray-800 dark:bg-gray-900 dark:hover:bg-gray-800"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white pl-1.5 pr-3 transition shadow-sm hover:border-blue-500/30 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     <Avatar name={user.fullName} size="sm" />
-                    <span className="hidden text-sm font-medium text-gray-700 dark:text-gray-300 sm:inline">
+                    <span className="hidden text-sm font-medium text-gray-700 sm:inline">
                       {user.fullName.split(' ').slice(-1)[0]}
                     </span>
                     <ChevronDown className="hidden h-4 w-4 text-gray-400 sm:inline" />
@@ -129,12 +129,12 @@ export function Header() {
                   <DropdownMenu.Content
                     align="end"
                     sideOffset={10}
-                    className="z-50 w-64 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-950 animate-in fade-in-50 slide-in-from-top-1 duration-200"
+                    className="z-50 w-64 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg animate-in fade-in-50 slide-in-from-top-1 duration-200"
                   >
-                    <div className="border-b border-gray-100 dark:border-gray-800 p-4">
-                      <p className="font-semibold text-gray-900 dark:text-gray-100">{user.fullName}</p>
-                      <p className="mt-0.5 truncate text-xs text-gray-500 dark:text-gray-400">{user.email}</p>
-                      <span className="mt-2 inline-flex rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#C05A3E] dark:bg-blue-950/50 dark:text-[#C05A3E]">
+                    <div className="border-b border-gray-100 p-4">
+                      <p className="font-semibold text-gray-900">{user.fullName}</p>
+                      <p className="mt-0.5 truncate text-xs text-gray-500">{user.email}</p>
+                      <span className="mt-2 inline-flex rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[var(--blue)]">
                         {roleLabels[user.role]}
                       </span>
                     </div>
@@ -143,7 +143,7 @@ export function Header() {
                       <DropdownMenu.Item asChild>
                         <Link
                           to="/profile"
-                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none transition hover:bg-gray-50 dark:hover:bg-gray-900 focus:bg-gray-50 dark:focus:bg-gray-900"
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none transition hover:bg-gray-50 focus:bg-gray-50"
                         >
                           <UserIcon className="h-4 w-4" /> Hồ sơ
                         </Link>
@@ -153,7 +153,7 @@ export function Header() {
                         <DropdownMenu.Item asChild>
                           <Link
                             to="/tutor/profile"
-                            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none transition hover:bg-gray-50 dark:hover:bg-gray-900 focus:bg-gray-50 dark:focus:bg-gray-900"
+                            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none transition hover:bg-gray-50 focus:bg-gray-50"
                           >
                             <Sparkles className="h-4 w-4" /> Hồ sơ gia sư
                           </Link>
@@ -163,17 +163,17 @@ export function Header() {
                       <DropdownMenu.Item asChild>
                         <Link
                           to="/favorites"
-                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 dark:text-gray-300 outline-none transition hover:bg-gray-50 dark:hover:bg-gray-900 focus:bg-gray-50 dark:focus:bg-gray-900"
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 outline-none transition hover:bg-gray-50 focus:bg-gray-50"
                         >
                           <Settings className="h-4 w-4" /> Yêu thích
                         </Link>
                       </DropdownMenu.Item>
                       
-                      <DropdownMenu.Separator className="my-1 h-px bg-gray-200 dark:bg-gray-800" />
+                      <DropdownMenu.Separator className="my-1 h-px bg-gray-200" />
                       
                       <DropdownMenu.Item
                         onSelect={handleLogout}
-                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 outline-none transition hover:bg-red-50 dark:hover:bg-red-950/30 focus:bg-red-50 dark:focus:bg-red-950/30 cursor-pointer"
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 outline-none transition hover:bg-red-50 focus:bg-red-50 cursor-pointer"
                       >
                         <LogOut className="h-4 w-4" /> Đăng xuất
                       </DropdownMenu.Item>
@@ -186,7 +186,7 @@ export function Header() {
             <>
               <Link
                 to="/login"
-                className="hidden text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition sm:inline"
+                className="hidden text-sm font-medium text-gray-500 hover:text-gray-900 transition sm:inline"
               >
                 Đăng nhập
               </Link>

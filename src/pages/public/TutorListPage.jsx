@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { tutorService } from '../../services/tutor.service';
 
 export default function DanhSachGiaSu() {
   // --- KHU VỰC QUẢN LÝ TRẠNG THÁI (STATES) ---
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [tuKhoa, setTuKhoa] = useState('');
+  const [params] = useSearchParams();
+  const [tuKhoa, setTuKhoa] = useState(() => params.get('q') || '');
   const [monHocFilter, setMonHocFilter] = useState('all');
   
   // Quản lý hiệu ứng tương tác chuột (Hover) cho từng phần tử
@@ -32,7 +33,7 @@ export default function DanhSachGiaSu() {
 
   // --- BỘ LỌC TÌM KIẾM THÔNG MINH (FILTER LOGIC) ---
   const filteredTutors = tutors.filter(tutor => {
-    const subjectsText = (tutor.subjects || []).join(' ');
+    const subjectsText = [tutor.subject, ...(tutor.subjects || [])].filter(Boolean).join(' ');
     const matchTuKhoa = (
       tutor.name?.toLowerCase().includes(tuKhoa.toLowerCase()) || 
       subjectsText.toLowerCase().includes(tuKhoa.toLowerCase()) ||
@@ -49,9 +50,9 @@ export default function DanhSachGiaSu() {
       
       {/* 1. KHU VỰC TIÊU ĐỀ HEADER */}
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <span style={styles.topBadge}>ĐỘI NGŨ CHẤT LƯỢNG CAO</span>
+        <span style={styles.topBadge}>Học 1–1</span>
         <h1 style={styles.mainTitle}>Tìm Kiếm Gia Sư Phù Hợp</h1>
-        <p style={styles.subtitle}>Học tập 1 kèm 1 chất lượng cao cùng các thủ khoa, giảng viên uy tín trên toàn quốc.</p>
+        <p style={styles.subtitle}>Chọn môn học, so sánh học phí và xem lịch dạy của từng gia sư.</p>
       </div>
 
       {/* 2. THANH ĐIỀU HƯỚNG BỘ LỌC TÌM KIẾM (TOOLBAR) */}
@@ -83,7 +84,7 @@ export default function DanhSachGiaSu() {
       {loading ? (
         <div style={styles.centerText}>⏳ Đang tải danh sách gia sư tinh tú...</div>
       ) : filteredTutors.length === 0 ? (
-        <div style={styles.centerText}>❌ Không tìm thấy gia sư nào khớp với bộ lọc của sếp!</div>
+        <div style={styles.centerText}>❌ Không tìm thấy gia sư nào phù hợp. Hãy thử môn học hoặc từ khóa khác.</div>
       ) : (
         <div style={styles.grid}>
           {filteredTutors.map(tutor => (
@@ -93,8 +94,8 @@ export default function DanhSachGiaSu() {
                 ...styles.tutorCard,
                 // Kích hoạt hiệu ứng nhấc thẻ card mượt mà kèm đổi màu border cam neon đồng bộ
                 transform: hoveredCard === (tutor.id || tutor._id) ? 'translateY(-5px)' : 'translateY(0)',
-                boxShadow: hoveredCard === (tutor.id || tutor._id) ? '0 20px 25px -5px rgba(0, 0, 0, 0.5)' : '0 4px 6px -1px rgba(0,0,0,0.1)',
-                borderColor: hoveredCard === (tutor.id || tutor._id) ? '#C05A3E' : '#E7DED2'
+                boxShadow: hoveredCard === (tutor.id || tutor._id) ? '0 10px 25px rgba(20, 65, 106, 0.12)' : '0 4px 6px -1px rgba(0,0,0,0.1)',
+                borderColor: hoveredCard === (tutor.id || tutor._id) ? 'var(--blue)' : 'var(--line)'
               }}
               onMouseEnter={() => setHoveredCard(tutor.id || tutor._id)}
               onMouseLeave={() => setHoveredCard(null)}
@@ -107,7 +108,7 @@ export default function DanhSachGiaSu() {
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <h3 style={styles.tutorName}>{tutor.name}</h3>
-                    <span style={styles.rateBadge}>⭐ {tutor.rating || '5.0'}</span>
+                    <span style={styles.rateBadge}>{Number(tutor.rating) > 0 ? '★ ' + tutor.rating : 'Chưa có đánh giá'}</span>
                   </div>
                   <p style={styles.tutorSubject}>{(tutor.subjects || []).join(', ') || 'Chưa cập nhật môn học'}</p>
                   <p style={styles.tutorLevel}>🎓 {(tutor.levels || []).join(', ') || 'Mọi cấp độ'}</p>
@@ -122,8 +123,8 @@ export default function DanhSachGiaSu() {
                 <div>
                   <span style={styles.priceLabel}>Học phí chỉ từ:</span>
                   <div style={styles.priceValue}>
-                    {tutor.price?.toLocaleString('vi-VN')}đ
-                    <span style={{ fontSize: '12px', color: '#5F6B7A', fontWeight: 'normal' }}> / giờ</span>
+                    {Number(tutor.price) > 0 ? Number(tutor.price).toLocaleString('vi-VN') + 'đ' : 'Chưa cập nhật'}
+                    <span style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 'normal' }}> {Number(tutor.price) > 0 ? '/ giờ' : ''}</span>
                   </div>
                 </div>
                 <Link 
@@ -131,7 +132,7 @@ export default function DanhSachGiaSu() {
                   style={{
                     ...styles.btnDetail,
                     // Đã thay bằng màu xanh Sky sáng chuẩn thiết kế mới
-                    backgroundColor: hoveredBtn === (tutor.id || tutor._id) ? '#0284c7' : '#C05A3E'
+                    backgroundColor: hoveredBtn === (tutor.id || tutor._id) ? '#0284c7' : 'var(--blue)'
                   }}
                   onMouseEnter={() => setHoveredBtn(tutor.id || tutor._id)}
                   onMouseLeave={() => setHoveredBtn(null)}
@@ -151,11 +152,11 @@ export default function DanhSachGiaSu() {
 // --- 🛠️ ĐÃ CẬP NHẬT: BỘ CSS INLINE CHUẨN SLATE DARK-MODE ĐỒNG BỘ 100% ---
 const styles = {
   container: { 
-    backgroundColor: '#FAF7F0', 
+    backgroundColor: '#FFFFFF', 
     minHeight: '100vh', 
     padding: '40px 6%', 
     fontFamily: "'Inter', sans-serif", 
-    color: '#1E293B' 
+    color: 'var(--ink)' 
   },
   topBadge: { 
     backgroundColor: 'rgba(16, 185, 129, 0.15)', 
@@ -171,12 +172,12 @@ const styles = {
     fontSize: '34px', 
     fontWeight: '800', 
     margin: '15px 0 10px 0', 
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: { 
     fontSize: '14px', 
-    color: '#5F6B7A', 
+    color: 'var(--muted)', 
     maxWidth: '600px', 
     margin: '0 auto',
     lineHeight: '1.6'
@@ -189,11 +190,11 @@ const styles = {
   },
   searchWrapper: { 
     flex: 1, 
-    minWidth: '280px', 
+    minWidth: 'min(240px, 100%)', 
     display: 'flex', 
     alignItems: 'center', 
     backgroundColor: '#FFFFFF', 
-    border: '1px solid #E7DED2', 
+    border: '1px solid var(--line)', 
     padding: '0 15px', 
     borderRadius: '10px', 
     height: '46px' 
@@ -201,15 +202,15 @@ const styles = {
   searchInput: { 
     backgroundColor: 'transparent', 
     border: 'none', 
-    color: '#1E293B', 
+    color: 'var(--ink)', 
     width: '100%', 
     outline: 'none', 
     fontSize: '14px' 
   },
   selectFilter: { 
     backgroundColor: '#FFFFFF', 
-    border: '1px solid #E7DED2', 
-    color: '#1E293B', 
+    border: '1px solid var(--line)', 
+    color: 'var(--ink)', 
     padding: '0 15px', 
     borderRadius: '10px', 
     height: '46px', 
@@ -220,18 +221,18 @@ const styles = {
   },
   centerText: { 
     textAlign: 'center', 
-    color: '#5F6B7A', 
+    color: 'var(--muted)', 
     padding: '60px 0', 
     fontSize: '15px' 
   },
   grid: { 
     display: 'grid', 
-    gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', 
+    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))', 
     gap: '25px' 
   },
   tutorCard: { 
     backgroundColor: '#FFFFFF', 
-    border: '1px solid #E7DED2', 
+    border: '1px solid var(--line)', 
     borderRadius: '14px', 
     padding: '24px', 
     display: 'flex', 
@@ -243,8 +244,8 @@ const styles = {
     width: '52px', 
     height: '52px', 
     borderRadius: '12px', 
-    backgroundColor: 'rgba(192, 90, 62, 0.15)', // Đổi sang tông Cam thương hiệu của trang Login
-    color: '#C05A3E', 
+    backgroundColor: 'rgba(18, 102, 189, 0.1)', // Đổi sang tông Cam thương hiệu của trang Login
+    color: 'var(--blue)', 
     fontWeight: '800', 
     fontSize: '22px', 
     display: 'flex', 
@@ -254,7 +255,7 @@ const styles = {
   tutorName: { 
     margin: 0, 
     fontSize: '18px', 
-    color: '#1E293B', 
+    color: 'var(--ink)', 
     fontWeight: '700' 
   },
   rateBadge: { 
@@ -268,23 +269,23 @@ const styles = {
   tutorSubject: { 
     margin: '4px 0 2px 0', 
     fontSize: '14px', 
-    color: '#C05A3E', // Đồng bộ dải màu Sky Blue với nút bấm
+    color: 'var(--blue)', // Đồng bộ dải màu Sky Blue với nút bấm
     fontWeight: '600' 
   },
   tutorLevel: { 
     margin: 0, 
     fontSize: '13px', 
-    color: '#5F6B7A' 
+    color: 'var(--muted)' 
   },
   tutorBio: { 
     fontSize: '13px', 
-    color: '#1E293B', 
+    color: 'var(--ink)', 
     lineHeight: '1.6', 
     margin: '18px 0', 
     flexGrow: 1 
   },
   cardFooter: { 
-    borderTop: '1px solid #E7DED2', 
+    borderTop: '1px solid var(--line)', 
     paddingTop: '15px', 
     display: 'flex', 
     justifyContent: 'space-between', 
@@ -292,7 +293,7 @@ const styles = {
   },
   priceLabel: { 
     fontSize: '12px', 
-    color: '#5F6B7A', 
+    color: 'var(--muted)', 
     display: 'block' 
   },
   priceValue: { 
@@ -301,7 +302,7 @@ const styles = {
     color: '#10b981' // Màu Emerald Green giống bên trang hóa đơn của sếp
   },
   btnDetail: { 
-    color: '#FAF7F0', // Đổi chữ màu tối để tương phản cực nét trên nền Sky sáng
+    color: '#FFFFFF', // Đổi chữ màu tối để tương phản cực nét trên nền Sky sáng
     padding: '10px 18px', 
     borderRadius: '8px', 
     textDecoration: 'none', 

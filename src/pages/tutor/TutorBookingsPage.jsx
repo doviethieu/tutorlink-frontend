@@ -85,15 +85,15 @@ export default function LichDayGiaSu() {
       case 'confirmed': 
         return <span style={{ ...styles.badge, backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.25)' }}>✓ Đã xác nhận</span>;
       case 'completed': 
-        return <span style={{ ...styles.badge, backgroundColor: 'rgba(192, 90, 62, 0.15)', color: '#C05A3E', border: '1px solid rgba(192, 90, 62, 0.25)' }}>🏆 Đã hoàn thành</span>;
+        return <span style={{ ...styles.badge, backgroundColor: 'rgba(var(--blue-rgb), 0.15)', color: 'var(--blue)', border: '1px solid rgba(var(--blue-rgb), 0.25)' }}>🏆 Đã hoàn thành</span>;
       case 'completion_pending':
         return <span style={{ ...styles.badge, backgroundColor: 'rgba(251, 191, 36, 0.16)', color: '#b45309', border: '1px solid rgba(251, 191, 36, 0.35)' }}>⏳ Chờ học viên xác nhận</span>;
       case 'disputed':
         return <span style={{ ...styles.badge, backgroundColor: 'rgba(239, 68, 68, 0.15)', color: '#dc2626', border: '1px solid rgba(239, 68, 68, 0.25)' }}>⚠️ Đang khiếu nại</span>;
       case 'rejected': 
-        return <span style={{ ...styles.badge, backgroundColor: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.25)' }}>✕ Đã từ chối</span>;
+        return <span style={{ ...styles.badge, backgroundColor: 'rgba(239, 68, 68, 0.15)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.25)' }}>✕ Đã từ chối</span>;
       default: 
-        return <span style={{ ...styles.badge, backgroundColor: '#E7DED2', color: '#1E293B' }}>{status}</span>;
+        return <span style={{ ...styles.badge, backgroundColor: 'var(--line)', color: 'var(--ink)' }}>{status}</span>;
     }
   };
 
@@ -131,7 +131,7 @@ export default function LichDayGiaSu() {
                 </div>
                 
                 <h3 style={styles.subjectTitle}>{booking.subject}</h3>
-                <p style={styles.studentSub}>Học viên: <b style={{ color: '#1E293B' }}>{booking.studentName}</b> · Hình thức: {booking.format}</p>
+                <p style={styles.studentSub}>Học viên: <b style={{ color: 'var(--ink)' }}>{booking.studentName}</b> · Hình thức: {booking.format}</p>
                 
                 <div style={styles.metaGrid}>
                   <span style={styles.metaItem}>📅 {booking.date} &nbsp;·&nbsp; ⏰ {booking.time}</span>
@@ -140,7 +140,7 @@ export default function LichDayGiaSu() {
 
                 {booking.goal && (
                   <div style={styles.goalBox}>
-                    <span style={{ color: '#C05A3E', fontWeight: '700' }}>🎯 Tiêu điểm học viên:</span> {booking.goal}
+                    <span style={{ color: 'var(--blue)', fontWeight: '700' }}>🎯 Tiêu điểm học viên:</span> {booking.goal}
                   </div>
                 )}
               </div>
@@ -194,35 +194,35 @@ export default function LichDayGiaSu() {
 // --- 🛠️ HỆ THỐNG CSS INLINE PRESET DARK SLATE PREMIUM ĐỒNG BỘ ---
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: '100vh',
     padding: '40px 20px',
     fontFamily: "'Inter', sans-serif",
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   headerArea: {
     maxWidth: '1000px',
     margin: '0 auto 35px auto'
   },
   topBadge: {
-    backgroundColor: 'rgba(192, 90, 62, 0.12)',
-    color: '#C05A3E',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.12)',
+    color: 'var(--blue)',
     fontSize: '12px',
     fontWeight: '700',
     padding: '6px 14px',
     borderRadius: '20px',
     display: 'inline-block',
-    border: '1px solid rgba(192, 90, 62, 0.2)'
+    border: '1px solid rgba(var(--blue-rgb), 0.2)'
   },
   title: {
     fontSize: '28px',
     fontWeight: '800',
     margin: '14px 0 8px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14.5px',
     lineHeight: '1.6',
     margin: 0
@@ -236,16 +236,16 @@ const styles = {
   },
   emptyCard: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '16px',
     padding: '60px 20px',
     textAlign: 'center',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '15px'
   },
   card: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '16px',
     padding: '24px',
     boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
@@ -262,14 +262,14 @@ const styles = {
     width: '52px',
     height: '52px',
     borderRadius: '12px', // Đồng bộ bo góc vuông mềm như avatar toàn hệ thống
-    backgroundColor: '#E7DED2',
-    color: '#C05A3E',
+    backgroundColor: 'var(--line)',
+    color: 'var(--blue)',
     fontSize: '20px',
     fontWeight: '700',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    border: '1px solid #7C6F64'
+    border: '1px solid var(--muted)'
   },
   infoContent: {
     flex: 1,
@@ -282,13 +282,13 @@ const styles = {
     marginBottom: '10px'
   },
   idLabel: {
-    backgroundColor: '#FAF7F0',
-    color: '#5F6B7A',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--muted)',
     fontSize: '11px',
     fontWeight: '700',
     padding: '4px 10px',
     borderRadius: '6px',
-    border: '1px solid #E7DED2'
+    border: '1px solid var(--line)'
   },
   badge: {
     fontSize: '11px',
@@ -300,38 +300,38 @@ const styles = {
     fontSize: '20px',
     fontWeight: '700',
     margin: '0 0 6px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.3px'
   },
   studentSub: {
     fontSize: '14px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     margin: '0 0 14px 0'
   },
   metaGrid: {
     display: 'flex',
     gap: '24px',
     fontSize: '14px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     marginBottom: '14px',
     flexWrap: 'wrap'
   },
   metaItem: {
     display: 'inline-flex',
     alignItems: 'center',
-    color: '#5F6B7A'
+    color: 'var(--muted)'
   },
   priceItem: {
     fontWeight: '700',
     color: '#10b981' // Đưa về Emerald thanh lịch
   },
   goalBox: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: 'var(--surface)',
+    border: '1px solid var(--line)',
     borderRadius: '10px',
     padding: '14px 18px',
     fontSize: '13.5px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     lineHeight: '1.6'
   },
   actionColumn: {
@@ -343,7 +343,7 @@ const styles = {
   },
   btnAccept: {
     backgroundColor: '#10b981', // Emerald hiện đại tương phản cao
-    color: '#FAF7F0',
+    color: 'var(--surface)',
     border: 'none',
     padding: '11px 14px',
     borderRadius: '8px',
@@ -356,7 +356,7 @@ const styles = {
   },
   btnReject: {
     backgroundColor: 'rgba(239, 68, 68, 0.06)',
-    color: '#f87171',
+    color: 'var(--danger)',
     border: '1px solid rgba(239, 68, 68, 0.25)',
     padding: '10px 14px',
     borderRadius: '8px',
@@ -368,7 +368,7 @@ const styles = {
   },
   btnVideoCall: {
     backgroundColor: '#a855f7', // Nâng cấp lên Violet Neon công nghệ đỉnh cao
-    color: '#1E293B',
+    color: 'var(--ink)',
     textDecoration: 'none',
     textAlign: 'center',
     padding: '11px 14px',
@@ -382,8 +382,8 @@ const styles = {
   },
   btnComplete: {
     backgroundColor: 'transparent',
-    color: '#1E293B',
-    border: '1px solid #7C6F64',
+    color: 'var(--ink)',
+    border: '1px solid var(--muted)',
     padding: '10px 14px',
     borderRadius: '8px',
     fontSize: '13.5px',

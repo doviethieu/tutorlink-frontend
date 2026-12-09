@@ -151,14 +151,14 @@ export default function LichRanhGiaSu() {
                       style={{
                         ...styles.slotButton,
                         backgroundColor: isSelected ? 'rgba(16, 185, 129, 0.2)' : '#FFFFFF',
-                        borderColor: isSelected ? '#10b981' : '#E7DED2',
+                        borderColor: isSelected ? '#10b981' : 'var(--line)',
                         boxShadow: isSelected ? '0 0 8px rgba(16, 185, 129, 0.15)' : 'none'
                       }}
                     >
                       {/* Bỏ chữ text thô, dùng điểm tròn tín hiệu tinh tế chuẩn e-calendar */}
                       <span style={{
                         ...styles.statusDot,
-                        backgroundColor: isSelected ? '#10b981' : 'transparent'
+                        backgroundColor: isSelected ? 'var(--blue)' : 'transparent'
                       }} />
                     </button>
                   );
@@ -177,17 +177,17 @@ export default function LichRanhGiaSu() {
 // --- 🛠️ HỆ THỐNG CSS INLINE PRESET DARK SLATE PREMIUM ĐỒNG BỘ MƯỚT MẮT ---
 const styles = {
   pageContainer: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: '100vh',
     padding: '40px 24px',
     fontFamily: "'Inter', sans-serif",
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   headerControl: {
     maxWidth: '1200px',
     margin: '0 auto 28px auto',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '16px',
     padding: '28px',
     display: 'flex',
@@ -212,11 +212,11 @@ const styles = {
     fontSize: '28px',
     fontWeight: '800',
     margin: '14px 0 6px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14.5px',
     margin: 0,
     lineHeight: '1.5'
@@ -227,9 +227,9 @@ const styles = {
     flexWrap: 'wrap'
   },
   btnToggleActive: {
-    backgroundColor: '#E7DED2',
-    border: '1px solid #7C6F64',
-    color: '#C05A3E',
+    backgroundColor: 'var(--line)',
+    border: '1px solid var(--muted)',
+    color: 'var(--blue)',
     padding: '11px 18px',
     borderRadius: '8px',
     fontSize: '14px',
@@ -239,8 +239,8 @@ const styles = {
   },
   btnToggleOutline: {
     backgroundColor: 'transparent',
-    border: '1px solid #7C6F64',
-    color: '#1E293B',
+    border: '1px solid var(--muted)',
+    color: 'var(--ink)',
     padding: '11px 18px',
     borderRadius: '8px',
     fontSize: '14px',
@@ -249,22 +249,22 @@ const styles = {
     transition: 'all 0.2s'
   },
   btnSave: {
-    backgroundColor: '#C05A3E', // Đưa về dải màu chủ đạo sắc nét của TutorLink
+    backgroundColor: 'var(--blue)', // Đưa về dải màu chủ đạo sắc nét của TutorLink
     border: 'none',
-    color: '#FAF7F0',
+    color: 'var(--surface)',
     padding: '11px 22px',
     borderRadius: '8px',
     fontSize: '14px',
     fontWeight: '700',
     cursor: 'pointer',
     transition: 'all 0.2s',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   },
   card: {
     maxWidth: '1200px',
     margin: '0 auto',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '16px',
     padding: '28px'
   },
@@ -273,7 +273,7 @@ const styles = {
     margin: '0 auto 18px auto',
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
     border: '1px solid rgba(239, 68, 68, 0.25)',
-    color: '#fca5a5',
+    color: 'var(--danger)',
     borderRadius: '12px',
     padding: '14px 18px',
     fontSize: '13.5px',
@@ -289,16 +289,16 @@ const styles = {
     fontSize: '18px',
     fontWeight: '700',
     margin: 0,
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   slotCountBadge: {
-    backgroundColor: '#FAF7F0',
-    color: '#5F6B7A',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--muted)',
     fontSize: '13px',
     padding: '5px 14px',
     borderRadius: '20px',
     fontWeight: '700',
-    border: '1px solid #E7DED2'
+    border: '1px solid var(--line)'
   },
   overflowWrapper: {
     overflowX: 'auto',
@@ -315,13 +315,13 @@ const styles = {
     gridTemplateColumns: '90px repeat(7, 1fr)',
     gap: '8px',
     paddingBottom: '14px',
-    borderBottom: '1px solid #E7DED2'
+    borderBottom: '1px solid var(--line)'
   },
   dayLabelHeader: {
     textAlign: 'center',
     fontSize: '13.5px',
     fontWeight: '700',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '0.3px'
   },
   gridRowHours: {
@@ -334,7 +334,7 @@ const styles = {
     textAlign: 'right',
     paddingRight: '16px',
     fontSize: '13px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontWeight: '700',
     fontFamily: 'monospace'
   },

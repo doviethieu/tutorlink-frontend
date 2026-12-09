@@ -154,7 +154,7 @@ export default function TrangChat() {
                 onClick={() => setActiveRoomId(room.id)}
                 style={{
                   ...styles.roomItem,
-                  backgroundColor: room.id === activeRoomId ? '#E7DED2' : 'transparent',
+                  backgroundColor: room.id === activeRoomId ? 'var(--line)' : 'transparent',
                 }}
               >
                 <div style={styles.avatarMini}>{room.name.charAt(0).toUpperCase()}</div>
@@ -202,7 +202,7 @@ export default function TrangChat() {
 
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     height: 'calc(100vh - 70px)',
     padding: '24px',
     boxSizing: 'border-box',
@@ -213,25 +213,25 @@ const styles = {
     height: '100%',
     margin: '0 auto',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '14px',
     display: 'grid',
     gridTemplateColumns: '330px 1fr',
     overflow: 'hidden',
   },
   sidebar: {
-    borderRight: '1px solid #E7DED2',
-    backgroundColor: '#FAF7F0',
+    borderRight: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)',
     display: 'flex',
     flexDirection: 'column',
     minWidth: 0,
   },
   sidebarHeader: {
     padding: '22px 18px',
-    borderBottom: '1px solid #E7DED2',
+    borderBottom: '1px solid var(--line)',
   },
   sidebarTitle: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     margin: 0,
     fontSize: '17px',
     fontWeight: 800,
@@ -257,19 +257,19 @@ const styles = {
     marginBottom: '6px',
     border: 'none',
     textAlign: 'left',
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   avatarMini: {
     width: '40px',
     height: '40px',
     borderRadius: '50%',
     backgroundColor: '#FFFFFF',
-    color: '#C05A3E',
+    color: 'var(--blue)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     fontWeight: 800,
-    border: '1px solid rgba(192, 90, 62, 0.24)',
+    border: '1px solid rgba(var(--blue-rgb), 0.24)',
     flexShrink: 0,
   },
   roomMeta: {
@@ -282,7 +282,7 @@ const styles = {
     gap: '8px',
   },
   roomName: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontWeight: 700,
     fontSize: '14px',
     overflow: 'hidden',
@@ -290,13 +290,13 @@ const styles = {
     whiteSpace: 'nowrap',
   },
   roomTime: {
-    color: '#8A7D72',
+    color: 'var(--muted)',
     fontSize: '11px',
     flexShrink: 0,
   },
   roomRole: {
     margin: '4px 0 0',
-    color: '#C05A3E',
+    color: 'var(--blue)',
     fontSize: '12px',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -304,7 +304,7 @@ const styles = {
   },
   lastMessage: {
     margin: '4px 0 0',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '12px',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -318,8 +318,8 @@ const styles = {
     gap: '12px',
   },
   chatHeader: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: 'var(--surface)',
+    border: '1px solid var(--line)',
     borderRadius: '10px',
     padding: '14px 16px',
     display: 'flex',
@@ -329,19 +329,19 @@ const styles = {
   },
   activeTitle: {
     margin: 0,
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '16px',
     fontWeight: 800,
   },
   activeSubtitle: {
     margin: '5px 0 0',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '13px',
   },
   videoBtn: {
     textDecoration: 'none',
-    backgroundColor: '#10b981',
-    color: '#052e16',
+    backgroundColor: 'var(--blue)',
+    color: 'var(--surface)',
     borderRadius: '8px',
     padding: '9px 14px',
     fontWeight: 800,
@@ -349,19 +349,19 @@ const styles = {
     whiteSpace: 'nowrap',
   },
   noSelect: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     height: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
   },
   stateText: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     padding: '20px 14px',
     fontSize: '13px',
   },
   errorText: {
-    color: '#fca5a5',
+    color: 'var(--danger)',
     padding: '20px 14px',
     fontSize: '13px',
   },

@@ -23,7 +23,7 @@ export default function KetQuaThanhToan() {
         <div style={{
           ...styles.iconWrapper,
           backgroundColor: isSuccess ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-          color: isSuccess ? '#10b981' : '#f87171',
+          color: isSuccess ? '#10b981' : 'var(--danger)',
           border: isSuccess ? '1px solid rgba(16, 185, 129, 0.2)' : '1px solid rgba(239, 68, 68, 0.2)'
         }}>
           {isSuccess ? '✓' : '✕'}
@@ -45,7 +45,7 @@ export default function KetQuaThanhToan() {
         <div style={styles.infoBox}>
           <div style={styles.infoRow}>
             <span style={styles.infoLabel}>Mã booking</span>
-            <span style={{ ...styles.infoValue, fontFamily: 'monospace', letterSpacing: '1px', color: '#C05A3E' }}>{bookingId}</span>
+            <span style={{ ...styles.infoValue, fontFamily: 'monospace', letterSpacing: '1px', color: 'var(--blue)' }}>{bookingId}</span>
           </div>
           <div style={styles.infoRow}>
             <span style={styles.infoLabel}>Trạng thái</span>
@@ -89,7 +89,7 @@ export default function KetQuaThanhToan() {
 // --- 🛠️ HỆ THỐNG CSS INLINE PRESET DARK SLATE PREMIUM MƯỚT MẮT ---
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: '100vh', // Nâng cấp từ 85vh lên 100vh để chống hụt chân giao diện
     display: 'flex',
     alignItems: 'center',
@@ -105,18 +105,18 @@ const styles = {
     right: '-15%',
     width: '400px',
     height: '400px',
-    background: 'radial-gradient(circle, rgba(192, 90, 62, 0.12) 0%, rgba(0,0,0,0) 70%)',
+    background: 'radial-gradient(circle, rgba(var(--blue-rgb), 0.12) 0%, rgba(0,0,0,0) 70%)',
     zIndex: 1,
     pointerEvents: 'none'
   },
   card: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '24px', // Tăng độ bo góc cho thêm phần mềm mại
     width: '100%',
     maxWidth: '440px',
     padding: '40px 32px',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4)',
+    boxShadow: 'var(--shadow)',
     zIndex: 2,
     display: 'flex',
     flexDirection: 'column',
@@ -139,19 +139,19 @@ const styles = {
   mainTitle: {
     fontSize: '24px',
     fontWeight: '800',
-    color: '#1E293B',
+    color: 'var(--ink)',
     margin: '0 0 12px 0',
     letterSpacing: '-0.5px'
   },
   subtitle: {
     fontSize: '14.5px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     margin: 0,
     lineHeight: '1.6'
   },
   infoBox: {
     backgroundColor: 'rgba(250, 247, 240, 0.6)',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '14px',
     padding: '18px',
     display: 'flex',
@@ -165,11 +165,11 @@ const styles = {
     fontSize: '14px'
   },
   infoLabel: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontWeight: '500'
   },
   infoValue: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontWeight: '700'
   },
   btnGrid: {
@@ -181,8 +181,8 @@ const styles = {
   btnOutline: {
     width: '100%',
     backgroundColor: 'transparent',
-    border: '1px solid #7C6F64',
-    color: '#1E293B',
+    border: '1px solid var(--muted)',
+    color: 'var(--ink)',
     padding: '12.5px',
     borderRadius: '8px',
     fontWeight: '700',
@@ -192,15 +192,15 @@ const styles = {
   },
   btnPrimary: {
     width: '100%',
-    backgroundColor: '#C05A3E', // Đồng bộ Sky Blue cao cấp
+    backgroundColor: 'var(--blue)', // Đồng bộ Sky Blue cao cấp
     border: 'none',
-    color: '#FAF7F0', // Chữ màu tối trên nền sáng tạo tương phản cực mạnh
+    color: 'var(--surface)', // Chữ màu tối trên nền sáng tạo tương phản cực mạnh
     padding: '12.5px',
     borderRadius: '8px',
     fontWeight: '700',
     cursor: 'pointer',
     fontSize: '14px',
     transition: 'all 0.2s',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   }
 };

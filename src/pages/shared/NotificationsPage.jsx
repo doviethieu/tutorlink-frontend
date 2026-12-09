@@ -58,8 +58,8 @@ export default function NotificationsPage() {
               onClick={() => markRead(item.id)}
               style={{
                 ...styles.item,
-                borderColor: item.read ? '#E7DED2' : '#C05A3E',
-                backgroundColor: item.read ? '#FFFFFF' : 'rgba(192, 90, 62, 0.08)',
+                borderColor: item.read ? 'var(--line)' : 'var(--blue)',
+                backgroundColor: item.read ? '#FFFFFF' : 'rgba(var(--blue-rgb), 0.08)',
               }}
             >
               <div style={styles.itemTop}>
@@ -79,8 +79,8 @@ export default function NotificationsPage() {
 const styles = {
   container: {
     minHeight: '100vh',
-    backgroundColor: '#FAF7F0',
-    color: '#1E293B',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--ink)',
     padding: '40px 6%',
     fontFamily: "'Inter', sans-serif",
   },
@@ -90,28 +90,28 @@ const styles = {
     gap: '20px',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '16px',
     padding: '28px',
     marginBottom: '24px',
   },
   badge: {
-    color: '#C05A3E',
+    color: 'var(--blue)',
     fontSize: '12px',
     fontWeight: 800,
     textTransform: 'uppercase',
   },
   title: {
     margin: '8px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   subtitle: {
     margin: 0,
-    color: '#5F6B7A',
+    color: 'var(--muted)',
   },
   button: {
-    backgroundColor: '#C05A3E',
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)',
+    color: 'var(--surface)',
     border: 'none',
     borderRadius: '8px',
     padding: '12px 16px',
@@ -125,10 +125,10 @@ const styles = {
   },
   item: {
     textAlign: 'left',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '12px',
     padding: '18px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     cursor: 'pointer',
   },
   itemTop: {
@@ -137,30 +137,30 @@ const styles = {
     gap: '12px',
   },
   itemTitle: {
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   unread: {
-    color: '#FAF7F0',
-    backgroundColor: '#C05A3E',
+    color: 'var(--surface)',
+    backgroundColor: 'var(--blue)',
     borderRadius: '999px',
     padding: '2px 8px',
     fontSize: '12px',
     fontWeight: 800,
   },
   body: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     margin: '8px 0',
   },
   time: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '12px',
   },
   empty: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '12px',
     padding: '32px',
     textAlign: 'center',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
   },
 };

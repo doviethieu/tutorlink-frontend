@@ -107,7 +107,7 @@ export default function ThuNhapGiaSu() {
             {safeDataThongKe.length > 0 ? (
               <SimpleBars data={safeDataThongKe} height={220} />
             ) : (
-              <p style={{ color: '#8A7D72', fontSize: '13px', margin: 0, fontStyle: 'italic' }}>
+              <p style={{ color: 'var(--muted)', fontSize: '13px', margin: 0, fontStyle: 'italic' }}>
                 Đang nạp dữ liệu đồ thị tài chính...
               </p>
             )}
@@ -129,7 +129,7 @@ export default function ThuNhapGiaSu() {
               </p>
               
               <div style={styles.cardTextHighlight}>
-                <span style={{ color: '#1E293B', fontWeight: '700' }}>Buổi đủ điều kiện:</span> {summary.availableSessionCount} buổi. Yêu cầu rút tiền sẽ chuyển sang trạng thái chờ admin duyệt.
+                <span style={{ color: 'var(--ink)', fontWeight: '700' }}>Buổi đủ điều kiện:</span> {summary.availableSessionCount} buổi. Yêu cầu rút tiền sẽ chuyển sang trạng thái chờ admin duyệt.
               </div>
               
               {/* CỤM NÚT ĐIỀU HƯỚNG LINK CHÉO HỆ THỐNG */}
@@ -173,11 +173,11 @@ export default function ThuNhapGiaSu() {
 // --- 🛠️ BỘ HỆ THỐNG DESIGN SYSTEM SLATE PREMIUM ĐỒNG BỘ TOÀN DỰ ÁN ---
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: 'calc(100vh - 70px)',
     padding: '40px 24px',
     fontFamily: "'Inter', sans-serif",
-    color: '#1E293B',
+    color: 'var(--ink)',
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'flex-start',
@@ -194,8 +194,8 @@ const styles = {
     width: '100%'
   },
   topBadge: {
-    backgroundColor: 'rgba(192, 90, 62, 0.1)',
-    color: '#C05A3E',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.1)',
+    color: 'var(--blue)',
     fontSize: '11px',
     fontWeight: '700',
     padding: '6px 14px',
@@ -207,11 +207,11 @@ const styles = {
     fontSize: '28px',
     fontWeight: '800',
     margin: '14px 0 8px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14px',
     margin: 0,
     lineHeight: '1.6'
@@ -219,7 +219,7 @@ const styles = {
   errorCard: {
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
     border: '1px solid rgba(239, 68, 68, 0.25)',
-    color: '#fca5a5',
+    color: 'var(--danger)',
     borderRadius: '12px',
     padding: '14px 18px',
     fontSize: '13.5px',
@@ -227,14 +227,14 @@ const styles = {
   },
   chartCard: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '12px',
     padding: '26px',
     boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.2)'
   },
   chartTitle: {
     margin: 0,
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '15.5px',
     fontWeight: '700',
     letterSpacing: '-0.2px'
@@ -246,24 +246,24 @@ const styles = {
     marginTop: '18px'
   },
   metricBox: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: 'var(--surface)',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '14px'
   },
   metricLabel: {
     display: 'block',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '12px',
     marginBottom: '6px'
   },
   metricValue: {
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '18px'
   },
   card: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid rgba(192, 90, 62, 0.15)', 
+    border: '1px solid rgba(var(--blue-rgb), 0.15)', 
     borderRadius: '12px',
     padding: '30px',
     boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.15)'
@@ -279,7 +279,7 @@ const styles = {
     width: '52px',
     height: '52px',
     borderRadius: '10px',
-    backgroundColor: 'rgba(192, 90, 62, 0.1)',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.1)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -294,34 +294,34 @@ const styles = {
     fontSize: '19px',
     fontWeight: '700',
     margin: '0 0 10px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.3px'
   },
   cardText: {
     fontSize: '14px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     margin: '0 0 14px 0',
     lineHeight: '1.6'
   },
   cardTextHighlight: {
     fontSize: '13.5px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     margin: '0 0 24px 0',
     lineHeight: '1.6',
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     padding: '14px 18px',
     borderRadius: '8px',
-    border: '1px solid #E7DED2'
+    border: '1px solid var(--line)'
   },
   codeStyle: {
     fontFamily: "'Courier New', Courier, monospace",
     backgroundColor: '#FFFFFF',
-    color: '#C05A3E', 
+    color: 'var(--blue)', 
     padding: '3px 8px',
     borderRadius: '4px',
     fontSize: '13px',
     fontWeight: '700',
-    border: '1px solid #E7DED2'
+    border: '1px solid var(--line)'
   },
   btnGroup: {
     display: 'flex',
@@ -329,8 +329,8 @@ const styles = {
     flexWrap: 'wrap'
   },
   btnPrimary: {
-    backgroundColor: '#C05A3E', 
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)', 
+    color: 'var(--surface)',
     border: 'none',
     padding: '11px 20px',
     borderRadius: '8px',
@@ -339,7 +339,7 @@ const styles = {
     textDecoration: 'none',
     display: 'inline-block',
     textAlign: 'center',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)',
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)',
     transition: 'all 0.15s ease'
   },
   payoutList: {
@@ -353,15 +353,15 @@ const styles = {
     justifyContent: 'space-between',
     gap: '12px',
     padding: '12px 14px',
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: 'var(--surface)',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   btnOutline: {
     backgroundColor: 'transparent',
-    color: '#1E293B',
-    border: '1px solid #7C6F64',
+    color: 'var(--ink)',
+    border: '1px solid var(--muted)',
     padding: '10px 20px',
     borderRadius: '8px',
     fontSize: '13.5px',

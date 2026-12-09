@@ -176,7 +176,7 @@ export default function DatLichHoc() {
             <div style={styles.cardHeader}>
               <div>
                 <h3 style={styles.cardTitle}>Chọn lịch học</h3>
-                <p style={{ color: '#5F6B7A', fontSize: '13px', margin: '4px 0 0 0' }}>Khung giờ trống thực tế từ gia sư</p>
+                <p style={{ color: 'var(--muted)', fontSize: '13px', margin: '4px 0 0 0' }}>Khung giờ trống thực tế từ gia sư</p>
               </div>
               <span style={styles.badgeLike}>{openSlots.length} slot trống</span>
             </div>
@@ -382,10 +382,10 @@ export default function DatLichHoc() {
 // --- 🛠️ ĐÃ CẬP NHẬT: BỘ CSS INLINE CHUẨN SLATE DARK-MODE PREMIUM ---
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: '#FFFFFF',
     minHeight: '100vh',
     padding: '40px 6%',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontFamily: "'Inter', sans-serif"
   },
   // 🛠️ ĐÃ SỬA: Responsive layout qua CSS Grid tự động, thay thế cho đoạn mô phỏng cũ lỗi thời
@@ -393,7 +393,7 @@ const styles = {
     maxWidth: '1140px',
     margin: '0 auto',
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
     gap: '30px',
     alignItems: 'start'
   },
@@ -406,7 +406,7 @@ const styles = {
     flex: '1 1 65%'
   },
   backLink: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textDecoration: 'none',
     fontSize: '13.5px',
     fontWeight: '700',
@@ -418,11 +418,11 @@ const styles = {
     fontSize: '32px',
     fontWeight: '800',
     margin: 0,
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtextTitle: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14px',
     margin: '6px 0 0 0',
     lineHeight: '1.5'
@@ -438,34 +438,34 @@ const styles = {
     alignItems: 'center',
     gap: '10px',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     padding: '14px',
     borderRadius: '8px',
     fontSize: '13.5px',
     fontWeight: '700',
-    color: '#8A7D72'
+    color: 'var(--muted)'
   },
   stepActive: {
-    borderColor: '#C05A3E', // Đổi sang Sky Blue đồng bộ thương hiệu
-    color: '#C05A3E',
-    backgroundColor: 'rgba(192, 90, 62, 0.08)'
+    borderColor: 'var(--blue)', // Đổi sang Sky Blue đồng bộ thương hiệu
+    color: 'var(--blue)',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.08)'
   },
   card: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '14px',
     overflow: 'hidden'
   },
   cardSticky: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '14px',
     overflow: 'hidden',
-    boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3)'
+    boxShadow: 'var(--shadow)'
   },
   cardHeader: {
     padding: '18px 24px',
-    borderBottom: '1px solid #E7DED2',
+    borderBottom: '1px solid var(--line)',
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -475,11 +475,11 @@ const styles = {
     fontSize: '16px',
     fontWeight: '700',
     margin: 0,
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   badgeLike: {
-    backgroundColor: 'rgba(192, 90, 62, 0.15)', // Màu Cam Neon thương hiệu giống Auth
-    color: '#C05A3E',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.15)', // Màu Cam Neon thương hiệu giống Auth
+    color: 'var(--blue)',
     padding: '4px 12px',
     borderRadius: '20px',
     fontSize: '12px',
@@ -499,24 +499,24 @@ const styles = {
   labelForm: {
     fontSize: '13.5px',
     fontWeight: '700',
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   inputStyle: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: '#FFFFFF',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '12px 16px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '14px',
     outline: 'none',
     transition: '0.2s'
   },
   textareaStyle: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: '#FFFFFF',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '14px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '14px',
     outline: 'none',
     resize: 'none',
@@ -524,12 +524,12 @@ const styles = {
     lineHeight: '1.6'
   },
   alertBox: {
-    border: '1px dashed #7C6F64',
-    backgroundColor: 'rgba(30, 41, 59, 0.5)',
+    border: '1px dashed var(--muted)',
+    backgroundColor: 'var(--tint)',
     padding: '14px',
     borderRadius: '8px',
     fontSize: '13.5px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     lineHeight: '1.5'
   },
   slotsGrid: {
@@ -538,10 +538,10 @@ const styles = {
     gap: '10px'
   },
   slotBtn: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: '#FFFFFF',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     padding: '12px 10px',
     fontSize: '13.5px',
     fontWeight: '700',
@@ -549,15 +549,15 @@ const styles = {
     transition: 'all 0.2s'
   },
   slotBtnSelected: {
-    backgroundColor: '#C05A3E', // Đổi sang dải Sky Blue mới
-    borderColor: '#C05A3E',
-    color: '#FAF7F0',
-    boxShadow: '0 4px 12px rgba(192, 90, 62, 0.25)'
+    backgroundColor: 'var(--blue)', // Đổi sang dải Sky Blue mới
+    borderColor: 'var(--blue)',
+    color: '#FFFFFF',
+    boxShadow: '0 4px 12px rgba(var(--blue-rgb), 0.25)'
   },
   slotBtnBooked: {
     backgroundColor: '#FFFFFF',
-    borderColor: '#E7DED2',
-    color: '#7C6F64',
+    borderColor: 'var(--line)',
+    color: 'var(--muted)',
     textDecoration: 'line-through',
     cursor: 'not-allowed'
   },
@@ -567,10 +567,10 @@ const styles = {
     gap: '10px'
   },
   durationBtn: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: '#FFFFFF',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     padding: '14px',
     fontSize: '13.5px',
     fontWeight: '700',
@@ -579,15 +579,15 @@ const styles = {
     transition: '0.2s'
   },
   durationBtnSelected: {
-    borderColor: '#C05A3E',
-    backgroundColor: 'rgba(192, 90, 62, 0.08)',
-    color: '#C05A3E'
+    borderColor: 'var(--blue)',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.08)',
+    color: 'var(--blue)'
   },
   tagBtn: {
-    backgroundColor: '#FAF7F0',
-    border: '1px solid #E7DED2',
+    backgroundColor: '#FFFFFF',
+    border: '1px solid var(--line)',
     borderRadius: '20px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     padding: '6px 14px',
     fontSize: '12.5px',
     fontWeight: '600',
@@ -595,9 +595,9 @@ const styles = {
     transition: '0.2s'
   },
   tagBtnSelected: {
-    borderColor: '#C05A3E',
-    backgroundColor: 'rgba(192, 90, 62, 0.08)',
-    color: '#C05A3E'
+    borderColor: 'var(--blue)',
+    backgroundColor: 'rgba(var(--blue-rgb), 0.08)',
+    color: 'var(--blue)'
   },
   sidebar: {
     gridColumn: 'span 1',
@@ -610,28 +610,28 @@ const styles = {
     alignItems: 'center',
     gap: '14px',
     paddingBottom: '16px',
-    borderBottom: '1px solid #E7DED2'
+    borderBottom: '1px solid var(--line)'
   },
   avatar: {
     width: '46px',
     height: '46px',
     borderRadius: '12px', // Đồng bộ bo góc avatar thẻ vuông hiện đại giống danh sách gia sư
     objectFit: 'cover',
-    backgroundColor: '#E7DED2'
+    backgroundColor: 'var(--line)'
   },
   tutorName: {
     margin: 0,
     fontWeight: '700',
     fontSize: '14.5px',
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   tutorTitle: {
     margin: '4px 0 0 0',
     fontSize: '12.5px',
-    color: '#5F6B7A'
+    color: 'var(--muted)'
   },
   billBox: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: '#FFFFFF',
     padding: '16px',
     borderRadius: '8px',
     display: 'flex',
@@ -641,7 +641,7 @@ const styles = {
   },
   billLine: {
     fontSize: '13.5px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     lineHeight: '1.4'
   },
   totalRow: {
@@ -659,13 +659,13 @@ const styles = {
   },
   noteText: {
     fontSize: '12px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     lineHeight: '1.6',
     margin: '4px 0'
   },
   submitBtn: {
-    backgroundColor: '#C05A3E', // Đổi chữ tối trên nền Sky sáng để tăng tính tương phản
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)', // Đổi chữ tối trên nền Sky sáng để tăng tính tương phản
+    color: '#FFFFFF',
     border: 'none',
     width: '100%',
     padding: '15px',
@@ -675,19 +675,19 @@ const styles = {
     cursor: 'pointer',
     transition: 'all 0.2s',
     marginTop: '4px',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   },
   submitBtnDisabled: {
-    backgroundColor: '#E7DED2',
-    color: '#8A7D72',
+    backgroundColor: 'var(--line)',
+    color: 'var(--muted)',
     cursor: 'not-allowed',
     boxShadow: 'none'
   },
   loadingBox: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textAlign: 'center',
     padding: '120px 20px',
-    backgroundColor: '#FAF7F0',
+    backgroundColor: '#FFFFFF',
     minHeight: '100vh',
     fontSize: '16px',
     fontFamily: "'Inter', sans-serif"

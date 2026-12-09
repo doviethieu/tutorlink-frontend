@@ -48,12 +48,12 @@ export function NotificationCenter() {
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
-          className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition hover:border-blue-500/30 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition hover:border-blue-500/30 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           aria-label="Thông báo"
         >
           <Bell className="h-5 w-5" />
           {unread > 0 && (
-            <span className="absolute top-1.5 right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C05A3E] px-1 text-[10px] font-bold text-[#FAF7F0] animate-pulse">
+            <span className="absolute top-1.5 right-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--blue)] px-1 text-[10px] font-bold text-[var(--surface)] animate-pulse">
               {unread}
             </span>
           )}
@@ -64,15 +64,15 @@ export function NotificationCenter() {
         <DropdownMenu.Content
           align="end"
           sideOffset={10}
-          className="z-50 w-80 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-950 animate-in fade-in-50 slide-in-from-top-1 duration-200"
+          className="z-50 w-80 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg animate-in fade-in-50 slide-in-from-top-1 duration-200"
         >
           {/* Header của Popup */}
-          <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-4 py-3">
-            <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">Thông báo</p>
+          <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <p className="text-sm font-semibold text-gray-900">Thông báo</p>
             <button
               type="button"
               onClick={() => markAll.mutate()}
-              className="text-xs font-medium text-[#C05A3E] hover:underline dark:text-[#C05A3E]"
+              className="text-xs font-medium text-[var(--blue)] hover:underline"
             >
               Đánh dấu đã đọc
             </button>
@@ -81,10 +81,10 @@ export function NotificationCenter() {
           {/* Danh sách thông báo cuộn nội dung */}
           <div className="max-h-96 overflow-auto py-1">
             {isLoading && (
-              <p className="px-4 py-8 text-center text-sm text-gray-400 dark:text-gray-500">Đang tải…</p>
+              <p className="px-4 py-8 text-center text-sm text-gray-400">Đang tải…</p>
             )}
             {!isLoading && items.length === 0 && (
-              <p className="px-4 py-8 text-center text-sm text-gray-400 dark:text-gray-500">
+              <p className="px-4 py-8 text-center text-sm text-gray-400">
                 Chưa có thông báo
               </p>
             )}
@@ -96,25 +96,25 @@ export function NotificationCenter() {
                   <Link
                     to="/bookings"
                     className={cn(
-                      'flex gap-3 px-4 py-3 text-sm outline-none transition focus:bg-gray-50 dark:focus:bg-gray-900',
-                      !n.read && 'bg-blue-50/40 dark:bg-blue-950/20',
+                      'flex gap-3 px-4 py-3 text-sm outline-none transition focus:bg-gray-50',
+                      !n.read && 'bg-blue-50/40',
                     )}
                   >
                     {/* Icon đại diện theo danh mục */}
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#C05A3E] dark:bg-blue-950/50 dark:text-[#C05A3E]">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[var(--blue)]">
                       <Icon className="h-4 w-4" />
                     </span>
                     
                     {/* Nội dung text thông báo */}
                     <div className="min-w-0 flex-1">
-                      <p className={cn('text-gray-900 dark:text-gray-100', !n.read ? 'font-semibold' : 'font-medium')}>{n.title}</p>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{n.body}</p>
-                      <p className="mt-1 text-[11px] font-medium text-gray-400 dark:text-gray-500">
+                      <p className={cn('text-gray-900', !n.read ? 'font-semibold' : 'font-medium')}>{n.title}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">{n.body}</p>
+                      <p className="mt-1 text-[11px] font-medium text-gray-400">
                         {shortDate(n.createdAt)}
                       </p>
                     </div>
                     {/* Dấu chấm tròn báo chưa đọc */}
-                    {!n.read && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#C05A3E] dark:bg-blue-400" />}
+                    {!n.read && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--blue)]" />}
                   </Link>
                 </DropdownMenu.Item>
               );
@@ -122,8 +122,8 @@ export function NotificationCenter() {
           </div>
 
           {/* Footer xem tất cả */}
-          <div className="border-t border-gray-100 dark:border-gray-800 px-4 py-3 text-center">
-            <Link to="/dashboard" className="text-xs font-medium text-[#C05A3E] hover:underline dark:text-[#C05A3E]">
+          <div className="border-t border-gray-100 px-4 py-3 text-center">
+            <Link to="/dashboard" className="text-xs font-medium text-[var(--blue)] hover:underline">
               Xem tất cả thông báo
             </Link>
           </div>

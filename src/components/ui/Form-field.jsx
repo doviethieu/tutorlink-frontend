@@ -31,9 +31,9 @@ export function FormField({
       
       {/* Khu vực hiển thị thông báo lỗi hoặc text gợi ý */}
       {error ? (
-        <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>
+        <p className="text-xs font-medium text-red-600">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-gray-500 dark:text-gray-400">{hint}</p>
+        <p className="text-xs text-gray-500">{hint}</p>
       ) : null}
     </div>
   );

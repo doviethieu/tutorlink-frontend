@@ -28,7 +28,7 @@ export function BottomNav() {
       {/* Khung đệm (Spacer) để nội dung trang không bị thanh điều hướng che mất */}
       <div className="h-16 md:hidden" aria-hidden="true" />
       
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/95 md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 backdrop-blur-md md:hidden">
         <ul className="mx-auto flex max-w-md items-center justify-around px-2 py-1.5">
           {items.map(({ href, tutorHref, label, icon: Icon }) => {
             // Xác định đường dẫn dựa trên vai trò của user (học viên hay gia sư/admin)
@@ -44,14 +44,14 @@ export function BottomNav() {
                   className={cn(
                     'flex min-w-[60px] flex-col items-center gap-0.5 rounded-lg px-3 py-1.5 text-[11px] font-medium transition',
                     active
-                      ? 'text-[#C05A3E] dark:text-[#C05A3E] font-semibold'
-                      : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100',
+                      ? 'text-[var(--blue)] font-semibold'
+                      : 'text-gray-500 hover:text-gray-900',
                   )}
                 >
                   <Icon 
                     className={cn(
                       'h-5 w-5 transition-transform group-active:scale-95', 
-                      active && 'text-[#C05A3E] dark:text-[#C05A3E] fill-blue-500/10'
+                      active && 'text-[var(--blue)] fill-blue-500/10'
                     )} 
                   />
                   {label}

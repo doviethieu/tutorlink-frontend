@@ -113,8 +113,8 @@ export default function DangNhap() {
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-      <div style={styles.container}>
-        <div style={styles.card}>
+      <div className="tl-auth-content">
+        <div className="tl-auth-card">
           
           <div style={{ marginBottom: '30px', textAlign: 'center' }}>
             <h1 style={styles.title}>
@@ -133,9 +133,9 @@ export default function DangNhap() {
           {step === 1 && (
             <form onSubmit={handleLoginSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div>
-                <label style={styles.label}>Địa chỉ Email</label>
+                <label htmlFor="login-email" style={styles.label}>Địa chỉ Email</label>
                 <input 
-                  type="email" 
+                  type="email" id="login-email" 
                   placeholder="name@tutorlink.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -145,9 +145,9 @@ export default function DangNhap() {
               </div>
 
               <div>
-                <label style={styles.label}>Mật khẩu tài khoản</label>
+                <label htmlFor="login-password" style={styles.label}>Mật khẩu tài khoản</label>
                 <input 
-                  type="password" 
+                  type="password" id="login-password" 
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -157,7 +157,7 @@ export default function DangNhap() {
               </div>
 
               <div style={styles.flexRow}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13.5px', color: '#5F6B7A' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13.5px', color: 'var(--muted)' }}>
                   <input 
                     type="checkbox" 
                     checked={remember}
@@ -166,7 +166,7 @@ export default function DangNhap() {
                   />
                   Ghi nhớ phiên đăng nhập
                 </label>
-                <Link to="/forgot-password" style={{ color: '#C05A3E', textDecoration: 'none', fontSize: '13.5px', fontWeight: '700' }}>
+                <Link to="/forgot-password" style={{ color: 'var(--blue)', textDecoration: 'none', fontSize: '13.5px', fontWeight: '700' }}>
                   Quên mật khẩu?
                 </Link>
               </div>
@@ -176,8 +176,8 @@ export default function DangNhap() {
                 disabled={loading}
                 style={{
                   ...styles.buttonPrimary,
-                  backgroundColor: loading ? '#7C6F64' : '#C05A3E',
-                  boxShadow: loading ? 'none' : '0 4px 14px rgba(192, 90, 62, 0.2)'
+                  backgroundColor: loading ? 'var(--muted)' : 'var(--blue)',
+                  boxShadow: loading ? 'none' : '0 4px 14px rgba(var(--blue-rgb), 0.2)'
                 }}
               >
                 {loading ? '⏳ Đang kiểm tra dữ liệu...' : 'Đăng nhập hệ thống'}
@@ -194,7 +194,7 @@ export default function DangNhap() {
                   <GoogleLogin
                     onSuccess={handleGoogleCredential}
                     onError={() => setError('Xác thực tài khoản Google thất bại!')}
-                    theme="filled_blue"
+                    theme="outline"
                     size="large"
                     shape="rectangular"
                     width="100%"
@@ -204,7 +204,7 @@ export default function DangNhap() {
                 <button 
                   type="button" 
                   onClick={() => handleOAuthAlert('Facebook')} 
-                  style={{ ...styles.buttonOAuth, border: '1px solid #FFFFFF', backgroundColor: '#FFFFFF' }}
+                  style={{ ...styles.buttonOAuth, border: '1px solid var(--line)', backgroundColor: '#FFFFFF' }}
                 >
                   <span style={{ marginRight: '10px', fontSize: '16px' }}>📘</span>
                   Liên kết tài khoản Facebook
@@ -234,8 +234,8 @@ export default function DangNhap() {
                 disabled={loading}
                 style={{
                   ...styles.buttonPrimary,
-                  backgroundColor: loading ? '#7C6F64' : '#10b981',
-                  boxShadow: loading ? 'none' : '0 4px 14px rgba(16, 185, 129, 0.2)'
+                  backgroundColor: loading ? 'var(--muted)' : 'var(--blue)',
+                  boxShadow: loading ? 'none' : 'var(--shadow)'
                 }}
               >
                 {loading ? '⏳ Đang xác thực OTP...' : 'Xác nhận mã bảo mật'}
@@ -244,16 +244,16 @@ export default function DangNhap() {
               <button 
                 type="button" 
                 onClick={() => setStep(1)} 
-                style={{ ...styles.buttonOAuth, backgroundColor: 'transparent', border: 'none', color: '#5F6B7A' }}
+                style={{ ...styles.buttonOAuth, backgroundColor: 'transparent', border: 'none', color: 'var(--muted)' }}
               >
                 ← Quay lại trang điền mật khẩu
               </button>
             </form>
           )}
 
-          <p style={{ textAlign: 'center', marginTop: '30px', fontSize: '14px', color: '#5F6B7A' }}>
-            Bạn chưa có tài khoản đối tác?{' '}
-            <Link to="/register" style={{ color: '#C05A3E', textDecoration: 'none', fontWeight: 'bold' }}>
+          <p style={{ textAlign: 'center', marginTop: '30px', fontSize: '14px', color: 'var(--muted)' }}>
+            Bạn chưa có tài khoản?{' '}
+            <Link to="/register" style={{ color: 'var(--blue)', textDecoration: 'none', fontWeight: 'bold' }}>
               Tạo tài khoản miễn phí
             </Link>
           </p>
@@ -268,48 +268,29 @@ export default function DangNhap() {
 // 🛠️ HỆ THỐNG CSS INLINE CAO CẤP CHUẨN SLATE DARK-MODE
 // -------------------------------------------------------------
 const styles = {
-  container: { 
-    background: 'linear-gradient(135deg, #FAF7F0 0%, #FAF7F0 100%)', 
-    minHeight: '100vh', 
-    display: 'flex', 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    padding: '40px 20px', 
-    fontFamily: "'Inter', sans-serif" 
-  },
-  card: { 
-    backgroundColor: '#FFFFFF', 
-    borderRadius: '16px', 
-    padding: '40px 30px', 
-    width: '100%', 
-    maxWidth: '460px', 
-    boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', 
-    border: '1px solid #E7DED2', 
-    color: '#1E293B' 
-  },
-  title: { fontSize: '28px', fontWeight: '800', color: '#1E293B', margin: '0 0 8px 0', letterSpacing: '-0.5px' },
-  subtitle: { fontSize: '14px', color: '#5F6B7A', lineHeight: '1.5', margin: 0 },
-  label: { display: 'block', marginBottom: '8px', fontWeight: '700', fontSize: '14px', color: '#1E293B' },
+  title: { fontSize: '28px', fontWeight: '800', color: 'var(--ink)', margin: '0 0 8px 0', letterSpacing: '-0.5px' },
+  subtitle: { fontSize: '14px', color: 'var(--muted)', lineHeight: '1.5', margin: 0 },
+  label: { display: 'block', marginBottom: '8px', fontWeight: '700', fontSize: '14px', color: 'var(--ink)' },
   input: { 
-    width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid #E7DED2', 
-    backgroundColor: '#FAF7F0', color: '#FAF7F0', fontSize: '15px', outline: 'none', boxSizing: 'border-box',
+    width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line)', 
+    backgroundColor: 'var(--surface)', color: 'var(--ink)', fontSize: '15px', outline: 'none', boxSizing: 'border-box',
     transition: '0.2s'
   },
-  flexRow: { display: 'flex', justifycontent: 'space-between', justifyContent: 'space-between', alignItems: 'center', marginTop: '5px' },
+  flexRow: { flexWrap: 'wrap', gap: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '5px' },
   errorBox: { 
     backgroundColor: 'rgba(239, 68, 68, 0.1)', border: '1px solid #ef4444', 
-    color: '#f87171', padding: '12px', borderRadius: '8px', fontSize: '13.5px', fontWeight: 'bold' 
+    color: 'var(--danger)', padding: '12px', borderRadius: '8px', fontSize: '13.5px', fontWeight: 'bold' 
   },
   buttonPrimary: { 
-    width: '100%', padding: '14px', color: '#FAF7F0', border: 'none', borderRadius: '8px', 
+    width: '100%', padding: '14px', color: 'var(--surface)', border: 'none', borderRadius: '8px', 
     fontSize: '15px', fontWeight: 'bold', marginTop: '10px', cursor: 'pointer', transition: '0.2s' 
   },
   dividerContainer: { position: 'relative', textAlign: 'center', margin: '20px 0' },
-  dividerLine: { position: 'absolute', top: '50%', left: 0, borderTop: '1px solid #E7DED2', width: '100%' },
-  dividerText: { position: 'relative', backgroundColor: '#FFFFFF', padding: '0 12px', fontSize: '11px', color: '#8A7D72', fontWeight: '800', letterSpacing: '0.5px', zIndex: 2 },
+  dividerLine: { position: 'absolute', top: '50%', left: 0, borderTop: '1px solid var(--line)', width: '100%' },
+  dividerText: { position: 'relative', backgroundColor: '#FFFFFF', padding: '0 12px', fontSize: '11px', color: 'var(--muted)', fontWeight: '800', letterSpacing: '0.5px', zIndex: 2 },
   buttonOAuth: { 
     display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '12px', 
-    backgroundColor: '#FAF7F0', color: '#FAF7F0', border: '1px solid #E7DED2', borderRadius: '8px', 
+    backgroundColor: 'var(--surface)', color: 'var(--ink)', border: '1px solid var(--line)', borderRadius: '8px', 
     fontSize: '14px', fontWeight: '700', cursor: 'pointer', transition: '0.2s' 
   },
   googleButtonWrap: {

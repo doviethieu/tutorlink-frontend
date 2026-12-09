@@ -138,7 +138,7 @@ export default function HoSoGiaSu() {
   // --- THÀNH PHẦN HIỂN THỊ BADGE TRẠNG THÁI KIỂM DUYỆT ---
   const renderStatusBadge = (status) => {
     if (status === 'approved') return <span style={{ ...styles.badge, backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)' }}>✓ Đã duyệt</span>;
-    if (status === 'rejected') return <span style={{ ...styles.badge, backgroundColor: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>⚠️ Bị từ chối</span>;
+    if (status === 'rejected') return <span style={{ ...styles.badge, backgroundColor: 'rgba(239, 68, 68, 0.15)', color: 'var(--danger)', border: '1px solid rgba(239, 68, 68, 0.3)' }}>⚠️ Bị từ chối</span>;
     return <span style={{ ...styles.badge, backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.3)' }}>⏳ Chờ duyệt</span>;
   };
 
@@ -150,8 +150,8 @@ export default function HoSoGiaSu() {
     return (
       <div style={styles.noProfileBox}>
         <div style={{ fontSize: '40px', marginBottom: '12px' }}>📝</div>
-        <h3 style={{ fontSize: '18px', margin: '0 0 10px 0', color: '#1E293B', fontWeight: '700' }}>Sếp chưa khởi tạo hồ sơ gia sư</h3>
-        <p style={{ color: '#5F6B7A', fontSize: '14px', margin: '0 0 20px 0', lineHeight: '1.5' }}>Bật cấu hình profile để mở khoá luồng nhận học viên và quản lý lịch trình giảng dạy.</p>
+        <h3 style={{ fontSize: '18px', margin: '0 0 10px 0', color: 'var(--ink)', fontWeight: '700' }}>Sếp chưa khởi tạo hồ sơ gia sư</h3>
+        <p style={{ color: 'var(--muted)', fontSize: '14px', margin: '0 0 20px 0', lineHeight: '1.5' }}>Bật cấu hình profile để mở khoá luồng nhận học viên và quản lý lịch trình giảng dạy.</p>
         <Link to="/tutor/register" style={styles.btnActionLink}>Khởi tạo ngay</Link>
       </div>
     );
@@ -241,9 +241,9 @@ export default function HoSoGiaSu() {
                       key={opt.v}
                       style={{
                         ...styles.radioLabel,
-                        borderColor: formData.format === opt.v ? '#C05A3E' : '#E7DED2',
-                        backgroundColor: formData.format === opt.v ? 'rgba(192, 90, 62, 0.08)' : 'transparent',
-                        color: formData.format === opt.v ? '#C05A3E' : '#1E293B'
+                        borderColor: formData.format === opt.v ? 'var(--blue)' : 'var(--line)',
+                        backgroundColor: formData.format === opt.v ? 'rgba(var(--blue-rgb), 0.08)' : 'transparent',
+                        color: formData.format === opt.v ? 'var(--blue)' : 'var(--ink)'
                       }}
                     >
                       <input 
@@ -387,10 +387,10 @@ export default function HoSoGiaSu() {
 // --- 🛠️ HỆ THỐNG CSS INLINE PRESET DARK SLATE PREMIUM ---
 const styles = {
   container: {
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: '100vh',
     padding: '40px 20px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontFamily: "'Inter', sans-serif"
   },
   wrapper: {
@@ -398,7 +398,7 @@ const styles = {
     margin: '0 auto'
   },
   backLink: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textDecoration: 'none',
     fontSize: '13.5px',
     fontWeight: '700',
@@ -416,7 +416,7 @@ const styles = {
     fontSize: '28px',
     fontWeight: '800',
     margin: 0,
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   badge: {
@@ -426,16 +426,16 @@ const styles = {
     borderRadius: '20px'
   },
   subtextTitle: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14.5px',
     margin: '8px 0 32px 0',
     lineHeight: '1.6'
   },
   loadingBox: {
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textAlign: 'center',
     padding: '120px 20px',
-    backgroundColor: '#FAF7F0',
+    backgroundColor: 'var(--surface)',
     minHeight: '100vh',
     fontSize: '16px',
     fontFamily: "'Inter', sans-serif"
@@ -444,22 +444,22 @@ const styles = {
     maxWidth: '520px',
     margin: '120px auto',
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     padding: '40px 30px',
     borderRadius: '16px',
     textAlign: 'center',
     boxShadow: '0 20px 35px rgba(30, 41, 59, 0.08)'
   },
   btnActionLink: {
-    backgroundColor: '#C05A3E',
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)',
+    color: 'var(--surface)',
     padding: '12px 24px',
     borderRadius: '8px',
     textDecoration: 'none',
     fontWeight: '700',
     display: 'inline-block',
     fontSize: '14.5px',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   },
   formSpace: {
     display: 'flex',
@@ -468,7 +468,7 @@ const styles = {
   },
   card: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '14px',
     overflow: 'hidden',
     boxShadow: '0 12px 28px rgba(30, 41, 59, 0.06)'
@@ -479,8 +479,8 @@ const styles = {
     backgroundColor: '#FFFFFF',
     padding: '16px 24px',
     margin: 0,
-    borderBottom: '1px solid #E7DED2',
-    color: '#1E293B',
+    borderBottom: '1px solid var(--line)',
+    color: 'var(--ink)',
     letterSpacing: '-0.3px'
   },
   cardContent: {
@@ -502,18 +502,18 @@ const styles = {
   labelForm: {
     fontSize: '13.5px',
     fontWeight: '700',
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   required: {
-    color: '#f87171',
+    color: 'var(--danger)',
     marginLeft: '2px'
   },
   inputStyle: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '12px 16px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '14px',
     outline: 'none',
     transition: 'border-color 0.2s',
@@ -521,10 +521,10 @@ const styles = {
   },
   textareaStyle: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '14px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '14px',
     outline: 'none',
     resize: 'vertical',
@@ -539,7 +539,7 @@ const styles = {
     marginTop: '4px'
   },
   radioLabel: {
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: '8px',
     padding: '14px',
     textAlign: 'center',
@@ -552,7 +552,7 @@ const styles = {
     justifyContent: 'center'
   },
   errorText: {
-    color: '#f87171',
+    color: 'var(--danger)',
     backgroundColor: 'rgba(239, 68, 68, 0.08)',
     border: '1px solid rgba(239, 68, 68, 0.15)',
     padding: '6px 12px',
@@ -567,15 +567,15 @@ const styles = {
     marginTop: '8px'
   },
   btnSave: {
-    backgroundColor: '#C05A3E',
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)',
+    color: 'var(--surface)',
     border: 'none',
     padding: '14px 36px',
     borderRadius: '8px',
     fontSize: '15.5px',
     fontWeight: '700',
     cursor: 'pointer',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)',
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)',
     transition: 'all 0.2s'
   }
 };

@@ -80,7 +80,7 @@ export function ReviewDialog({
                   <Star
                     size={32}
                     fill={star <= rating ? STAR_COLOR : 'transparent'}
-                    color={star <= rating ? STAR_COLOR : '#CDBFAB'}
+                    color={star <= rating ? STAR_COLOR : 'var(--line)'}
                   />
                 </button>
               ))}
@@ -129,9 +129,9 @@ const styles = {
     width: 'min(520px, 100%)',
     borderRadius: 18,
     padding: 28,
-    background: '#FFFDF8',
-    border: '1px solid #E8DDCD',
-    color: '#1E293B',
+    background: 'var(--surface)',
+    border: '1px solid var(--line)',
+    color: 'var(--ink)',
     boxShadow: '0 24px 70px rgba(15, 23, 42, 0.22)',
   },
   closeButton: {
@@ -142,10 +142,10 @@ const styles = {
     placeItems: 'center',
     width: 34,
     height: 34,
-    border: '1px solid #E8DDCD',
+    border: '1px solid var(--line)',
     borderRadius: 10,
-    background: '#FAF7F0',
-    color: '#1E293B',
+    background: 'var(--surface)',
+    color: 'var(--ink)',
     cursor: 'pointer',
   },
   title: {
@@ -153,11 +153,11 @@ const styles = {
     paddingRight: 40,
     fontSize: 26,
     lineHeight: 1.2,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   subtitle: {
     margin: '8px 0 0',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
   },
   form: {
     display: 'grid',
@@ -172,7 +172,7 @@ const styles = {
     display: 'block',
     marginBottom: 8,
     fontWeight: 800,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   stars: {
     display: 'flex',
@@ -189,13 +189,13 @@ const styles = {
     width: '100%',
     boxSizing: 'border-box',
     resize: 'vertical',
-    border: '1px solid #D8C8B6',
+    border: '1px solid var(--line)',
     borderRadius: 12,
     padding: '12px 14px',
     background: '#FFFFFF',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: 15,
-    outlineColor: '#C05A3E',
+    outlineColor: 'var(--blue)',
   },
   actions: {
     display: 'flex',
@@ -203,11 +203,11 @@ const styles = {
     gap: 10,
   },
   cancelButton: {
-    border: '1px solid #D8C8B6',
+    border: '1px solid var(--line)',
     borderRadius: 10,
     padding: '10px 16px',
     background: '#FFFFFF',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontWeight: 800,
     cursor: 'pointer',
   },
@@ -215,7 +215,7 @@ const styles = {
     border: 0,
     borderRadius: 10,
     padding: '10px 18px',
-    background: '#C05A3E',
+    background: 'var(--blue)',
     color: '#FFFFFF',
     fontWeight: 800,
     cursor: 'pointer',

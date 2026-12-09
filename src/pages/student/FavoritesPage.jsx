@@ -9,7 +9,7 @@ function getTutor(item) {
 }
 
 function getTutorId(tutor) {
-  return tutor?._id || tutor?.id;
+  return tutor?.id || tutor?._id;
 }
 
 export default function GiaSuYeuThich() {
@@ -49,6 +49,7 @@ export default function GiaSuYeuThich() {
       setRemovingId(tutorId);
       await favoriteService.remove(tutorId);
       setFavorites((current) => current.filter((item) => getTutorId(getTutor(item)) !== tutorId));
+      window.alert('Đã xóa gia sư khỏi danh sách lưu.');
     } catch (err) {
       alert(getErrorMessage(err, 'Không thể xoá gia sư khỏi danh sách yêu thích.'));
     } finally {
@@ -60,7 +61,7 @@ export default function GiaSuYeuThich() {
     <main style={styles.page}>
       <section style={styles.hero}>
         <div>
-          <span style={styles.badge}><Heart size={15} fill="#C05A3E" /> Học viên</span>
+          <span style={styles.badge}><Heart size={15} fill="var(--blue)" /> Học viên</span>
           <h1 style={styles.title}>Gia sư yêu thích</h1>
           <p style={styles.subtitle}>Lưu lại các hồ sơ phù hợp để đặt lịch nhanh hơn trong lần sau.</p>
         </div>
@@ -111,6 +112,7 @@ export default function GiaSuYeuThich() {
                   <Link to={`/giasu/${tutorId}`} style={styles.viewLink}>Xem hồ sơ</Link>
                   <button
                     type="button"
+                    title="Xóa khỏi danh sách lưu"
                     onClick={() => handleRemove(tutorId)}
                     disabled={removingId === tutorId}
                     style={styles.removeButton}
@@ -132,8 +134,8 @@ const styles = {
   page: {
     minHeight: '100vh',
     padding: '32px 24px 56px',
-    background: '#FAF7F0',
-    color: '#1E293B',
+    background: 'var(--surface)',
+    color: 'var(--ink)',
     fontFamily: "'Inter', sans-serif",
   },
   hero: {
@@ -144,7 +146,7 @@ const styles = {
     justifyContent: 'space-between',
     gap: 18,
     padding: 28,
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: 16,
     background: '#FFFFFF',
   },
@@ -154,8 +156,8 @@ const styles = {
     gap: 8,
     padding: '6px 12px',
     borderRadius: 999,
-    background: 'rgba(192, 90, 62, 0.12)',
-    color: '#C05A3E',
+    background: 'rgba(var(--blue-rgb), 0.12)',
+    color: 'var(--blue)',
     fontWeight: 800,
     fontSize: 13,
   },
@@ -166,7 +168,7 @@ const styles = {
   },
   subtitle: {
     margin: 0,
-    color: '#5F6B7A',
+    color: 'var(--muted)',
   },
   primaryLink: {
     display: 'inline-flex',
@@ -174,7 +176,7 @@ const styles = {
     justifyContent: 'center',
     borderRadius: 10,
     padding: '11px 16px',
-    background: '#C05A3E',
+    background: 'var(--blue)',
     color: '#FFFFFF',
     textDecoration: 'none',
     fontWeight: 800,
@@ -188,7 +190,7 @@ const styles = {
     gap: 18,
   },
   card: {
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: 16,
     padding: 18,
     background: '#FFFFFF',
@@ -208,18 +210,18 @@ const styles = {
   cardTitle: {
     margin: 0,
     fontSize: 20,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   cardSub: {
     margin: '4px 0 8px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: 14,
   },
   rating: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: 6,
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontWeight: 800,
   },
   description: {
@@ -234,7 +236,7 @@ const styles = {
     justifyContent: 'space-between',
   },
   viewLink: {
-    color: '#C05A3E',
+    color: 'var(--blue)',
     fontWeight: 800,
     textDecoration: 'none',
   },
@@ -242,11 +244,11 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     gap: 7,
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     borderRadius: 10,
     padding: '9px 12px',
-    background: '#FAF7F0',
-    color: '#1E293B',
+    background: 'var(--surface)',
+    color: 'var(--ink)',
     cursor: 'pointer',
     fontWeight: 800,
   },
@@ -256,7 +258,7 @@ const styles = {
     padding: 24,
     borderRadius: 14,
     background: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
   },
   errorBox: {
     maxWidth: 1120,
@@ -275,14 +277,14 @@ const styles = {
     textAlign: 'center',
     borderRadius: 16,
     background: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
   },
   emptyTitle: {
     margin: '0 0 8px',
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   emptyText: {
     margin: '0 0 18px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
   },
 };

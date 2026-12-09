@@ -70,8 +70,8 @@ export default function DatLaiMatKhau() {
   // =============================================================
   if (!token) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
+      <div className="tl-auth-content">
+        <div className="tl-auth-card">
           <div style={{ ...styles.iconContainer, color: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)' }}>🛡️</div>
           <h1 style={styles.title}>Mã Token không hợp lệ</h1>
           <p style={styles.subtitle}>
@@ -92,8 +92,8 @@ export default function DatLaiMatKhau() {
   // =============================================================
   if (done) {
     return (
-      <div style={styles.container}>
-        <div style={styles.card}>
+      <div className="tl-auth-content">
+        <div className="tl-auth-card">
           <div style={{ ...styles.iconContainer, color: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)' }}>🎉</div>
           <h1 style={styles.title}>Đổi mật khẩu thành công!</h1>
           <p style={styles.subtitle}>
@@ -104,7 +104,7 @@ export default function DatLaiMatKhau() {
           </p>
           <div style={{ marginTop: '25px' }}>
             <Link to="/login" style={{ textDecoration: 'none' }}>
-              <button style={{ ...styles.buttonPrimary, backgroundColor: '#10b981', boxShadow: '0 4px 14px rgba(16, 185, 129, 0.2)' }}>
+              <button style={{ ...styles.buttonPrimary, backgroundColor: 'var(--blue)', boxShadow: 'var(--shadow)' }}>
                 Đăng nhập ngay lập tức
               </button>
             </Link>
@@ -118,8 +118,8 @@ export default function DatLaiMatKhau() {
   // GIAO DIỆN MẶC ĐỊNH: FORM NHẬP HAI Ô MẬT KHẨU MỚI
   // =============================================================
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
+    <div className="tl-auth-content">
+      <div className="tl-auth-card">
         <div style={{ marginBottom: '30px', textAlign: 'center' }}>
           <h1 style={styles.title}>Đặt lại mật khẩu</h1>
           <p style={styles.subtitle}>Vui lòng chọn mật khẩu mới có tính bảo mật cao để bảo vệ tài khoản TutorLink của sếp.</p>
@@ -139,7 +139,7 @@ export default function DatLaiMatKhau() {
               required
               style={styles.input}
             />
-            <p style={{ color: '#5F6B7A', fontSize: '11px', marginTop: '6px', lineHeight: '1.4' }}>
+            <p style={{ color: 'var(--muted)', fontSize: '11px', marginTop: '6px', lineHeight: '1.4' }}>
               📌 Yêu cầu: Ít nhất 8 ký tự, bao gồm 1 chữ viết hoa và 1 chữ số.
             </p>
           </div>
@@ -163,8 +163,8 @@ export default function DatLaiMatKhau() {
             disabled={loading}
             style={{
               ...styles.buttonPrimary,
-              backgroundColor: loading ? '#7C6F64' : '#C05A3E',
-              boxShadow: loading ? 'none' : '0 4px 14px rgba(192, 90, 62, 0.2)',
+              backgroundColor: loading ? 'var(--muted)' : 'var(--blue)',
+              boxShadow: loading ? 'none' : '0 4px 14px rgba(var(--blue-rgb), 0.2)',
               cursor: loading ? 'not-allowed' : 'pointer'
             }}
           >
@@ -180,25 +180,6 @@ export default function DatLaiMatKhau() {
 // 🛠️ HỆ THỐNG CSS INLINE CAO CẤP CHUẨN SLATE DARK-MODE ĐỒNG BỘ 100%
 // -------------------------------------------------------------
 const styles = {
-  container: {
-    background: 'linear-gradient(135deg, #FAF7F0 0%, #FAF7F0 100%)',
-    minHeight: '100vh',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '40px 20px',
-    fontFamily: "'Inter', sans-serif"
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: '16px',
-    padding: '40px 30px',
-    width: '100%',
-    maxWidth: '450px',
-    boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
-    border: '1px solid #E7DED2',
-    color: '#1E293B'
-  },
   iconContainer: {
     fontSize: '32px',
     width: '60px',
@@ -214,12 +195,12 @@ const styles = {
     fontWeight: '800',
     textAlign: 'center',
     margin: '0 0 10px 0',
-    color: '#1E293B',
+    color: 'var(--ink)',
     letterSpacing: '-0.5px'
   },
   subtitle: {
     fontSize: '14px',
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textAlign: 'center',
     lineHeight: '1.5',
     margin: 0
@@ -229,15 +210,15 @@ const styles = {
     marginBottom: '8px',
     fontWeight: '700',
     fontSize: '14px',
-    color: '#1E293B'
+    color: 'var(--ink)'
   },
   input: {
     width: '100%',
     padding: '12px 16px',
     borderRadius: '8px',
-    border: '1px solid #E7DED2',
-    backgroundColor: '#FAF7F0',
-    color: '#FAF7F0',
+    border: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)',
+    color: 'var(--ink)',
     fontSize: '15px',
     outline: 'none',
     boxSizing: 'border-box',
@@ -246,7 +227,7 @@ const styles = {
   errorBox: {
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
     border: '1px solid #ef4444',
-    color: '#f87171',
+    color: 'var(--danger)',
     padding: '12px',
     borderRadius: '8px',
     fontSize: '13.5px',
@@ -255,7 +236,7 @@ const styles = {
   buttonPrimary: {
     width: '100%',
     padding: '14px',
-    color: '#FAF7F0',
+    color: 'var(--surface)',
     border: 'none',
     borderRadius: '8px',
     fontSize: '15px',
@@ -268,8 +249,8 @@ const styles = {
     width: '100%',
     padding: '12px',
     backgroundColor: 'transparent',
-    color: '#1E293B',
-    border: '1px solid #7C6F64',
+    color: 'var(--ink)',
+    border: '1px solid var(--muted)',
     borderRadius: '8px',
     fontSize: '14px',
     fontWeight: '700',

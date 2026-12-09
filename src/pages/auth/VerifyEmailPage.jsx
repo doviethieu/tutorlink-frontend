@@ -29,7 +29,7 @@ export default function XacMinhEmail() {
   }, [token]);
 
   return (
-    <div style={styles.container}>
+    <div className="tl-auth-content">
       <style>{`
         @keyframes spin {
           0% { transform: rotate(0deg); }
@@ -37,7 +37,7 @@ export default function XacMinhEmail() {
         }
       `}</style>
 
-      <div style={styles.card}>
+      <div className="tl-auth-card">
         {/* ⏳ TRẠNG THÁI 1: ĐANG THẨM ĐỊNH (LOADING) */}
         {state === 'loading' && (
           <div style={{ textAlign: 'center' }}>
@@ -64,8 +64,8 @@ export default function XacMinhEmail() {
         {/* ⚠️ TRẠNG THÁI 3: XÁC MINH THẤT BẠI (ERROR) */}
         {state === 'error' && (
           <div style={{ textAlign: 'center' }}>
-            <div style={{ ...styles.iconContainer, color: '#f87171' }}>❌</div>
-            <h1 style={{ ...styles.title, color: '#f87171' }}>Xác minh thất bại</h1>
+            <div style={{ ...styles.iconContainer, color: 'var(--danger)' }}>❌</div>
+            <h1 style={{ ...styles.title, color: 'var(--danger)' }}>Xác minh thất bại</h1>
             <p style={styles.errorAlertBox}>⚠️ {error}</p>
             <div style={{ marginTop: '28px' }}>
               <Link to="/login" style={{ textDecoration: 'none' }}>
@@ -81,33 +81,12 @@ export default function XacMinhEmail() {
 
 // --- 🛠️ DESIGN SYSTEM SLATE PREMIUM DARK MODE ---
 const styles = {
-  container: {
-    backgroundColor: '#FAF7F0',
-    minHeight: '100vh',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: '24px',
-    fontFamily: "'Inter', sans-serif",
-    boxSizing: 'border-box'
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: '16px',
-    padding: '40px 32px',
-    width: '100%',
-    maxWidth: '460px',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
-    border: '1px solid #E7DED2',
-    color: '#1E293B',
-    boxSizing: 'border-box'
-  },
   iconContainer: { fontSize: '56px', marginBottom: '16px', lineHeight: 1 },
-  title: { fontSize: '24px', fontWeight: '800', margin: '0 0 12px 0', color: '#1E293B', letterSpacing: '-0.5px' },
-  subtitle: { fontSize: '14px', color: '#5F6B7A', lineHeight: '1.6', margin: 0 },
+  title: { fontSize: '24px', fontWeight: '800', margin: '0 0 12px 0', color: 'var(--ink)', letterSpacing: '-0.5px' },
+  subtitle: { fontSize: '14px', color: 'var(--muted)', lineHeight: '1.6', margin: 0 },
   errorAlertBox: {
     fontSize: '13.5px',
-    color: '#fca5a5',
+    color: 'var(--danger)',
     backgroundColor: 'rgba(239, 68, 68, 0.08)',
     border: '1px solid rgba(239, 68, 68, 0.15)',
     padding: '12px 16px',
@@ -118,21 +97,21 @@ const styles = {
   buttonPrimary: {
     width: '100%',
     padding: '13px 20px',
-    backgroundColor: '#C05A3E',
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)',
+    color: 'var(--surface)',
     border: 'none',
     borderRadius: '8px',
     fontSize: '14.5px',
     fontWeight: '800',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)',
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)',
     cursor: 'pointer'
   },
   buttonSecondary: {
     width: '100%',
     padding: '12px 20px',
     backgroundColor: 'transparent',
-    color: '#1E293B',
-    border: '1px solid #7C6F64',
+    color: 'var(--ink)',
+    border: '1px solid var(--muted)',
     borderRadius: '8px',
     fontSize: '14px',
     fontWeight: '700',
@@ -141,8 +120,8 @@ const styles = {
   spinner: {
     width: '46px',
     height: '46px',
-    border: '4px solid #E7DED2',
-    borderTop: '4px solid #C05A3E',
+    border: '4px solid var(--line)',
+    borderTop: '4px solid var(--blue)',
     borderRadius: '50%',
     margin: '0 auto 24px auto',
     animation: 'spin 0.8s linear infinite',

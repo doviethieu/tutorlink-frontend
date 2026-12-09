@@ -11,7 +11,7 @@ export const Label = React.forwardRef(({ className, children, ...props }, ref) =
   <LabelPrimitive.Root
     ref={ref}
     className={cn(
-      'text-sm font-semibold leading-none text-gray-900 peer-disabled:cursor-not-allowed peer-disabled:opacity-70 dark:text-gray-100', 
+      'text-sm font-semibold leading-none text-gray-900 peer-disabled:cursor-not-allowed peer-disabled:opacity-70', 
       className
     )}
     {...props}

@@ -10,7 +10,7 @@ export const Card = React.forwardRef(({ className, children, ...props }, ref) =>
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950',
+      'rounded-xl border border-gray-200 bg-white shadow-sm',
       className
     )}
     {...props}
@@ -33,7 +33,7 @@ export const CardHeader = ({ className, children, ...props }) => (
 // 3. Tiêu đề của Card (Đã thêm children)
 // =========================================================
 export const CardTitle = ({ className, children, ...props }) => (
-  <h3 className={cn('text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-100', className)} {...props}>
+  <h3 className={cn('text-xl font-semibold tracking-tight text-gray-900', className)} {...props}>
     {children}
   </h3>
 );
@@ -42,7 +42,7 @@ export const CardTitle = ({ className, children, ...props }) => (
 // 4. Mô tả ngắn trong Card (Đã thêm children)
 // =========================================================
 export const CardDescription = ({ className, children, ...props }) => (
-  <p className={cn('text-sm leading-6 text-gray-500 dark:text-gray-400', className)} {...props}>
+  <p className={cn('text-sm leading-6 text-gray-500', className)} {...props}>
     {children}
   </p>
 );

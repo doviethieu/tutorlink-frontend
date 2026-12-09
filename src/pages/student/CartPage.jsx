@@ -16,8 +16,8 @@ function GioHang({ gioHang, xoaKhoiGioHang, thanhToanThanhCong }) {
         /* TRẠNG THÁI GIỎ HÀNG TRỐNG TRƠN */
         <div style={styles.emptyCard}>
           <div style={{ fontSize: '50px', marginBottom: '15px' }}>💨</div>
-          <h3 style={{ color: '#1E293B', margin: '0 0 10px 0', fontSize: '18px', fontWeight: '700' }}>Giỏ hàng của sếp đang trống trơn!</h3>
-          <p style={{ color: '#5F6B7A', fontSize: '14px', margin: '0 0 24px 0', lineHeight: '1.5' }}>Hãy lướt trang chủ để tìm kiếm và thêm những gia sư ưng ý nhất vào đây nhé.</p>
+          <h3 style={{ color: 'var(--ink)', margin: '0 0 10px 0', fontSize: '18px', fontWeight: '700' }}>Giỏ hàng của sếp đang trống trơn!</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', margin: '0 0 24px 0', lineHeight: '1.5' }}>Hãy lướt trang chủ để tìm kiếm và thêm những gia sư ưng ý nhất vào đây nhé.</p>
           <Link to="/" style={{ textDecoration: 'none' }}>
             <button style={styles.backHomeBtn}>
               ✨ Khám phá danh sách gia sư ngay
@@ -46,7 +46,7 @@ function GioHang({ gioHang, xoaKhoiGioHang, thanhToanThanhCong }) {
               {/* BÊN PHẢI: GIÁ TIỀN VÀ HÀNH ĐỘNG XÓA */}
               <div style={styles.itemActions}>
                 <h4 style={styles.itemPrice}>
-                  {(gs.price || 0).toLocaleString('vi-VN')} ₫<span style={{ fontSize: '13px', color: '#5F6B7A', fontWeight: 'normal' }}>/h</span>
+                  {(gs.price || 0).toLocaleString('vi-VN')} ₫<span style={{ fontSize: '13px', color: 'var(--muted)', fontWeight: 'normal' }}>/h</span>
                 </h4>
                 
                 <button 
@@ -63,9 +63,9 @@ function GioHang({ gioHang, xoaKhoiGioHang, thanhToanThanhCong }) {
 
           {/* KHỐI TỔNG TIỀN */}
           <div style={styles.totalSection}>
-            <h3 style={{ margin: 0, color: '#5F6B7A', fontSize: '15px', fontWeight: '700' }}>Tổng chi phí dự kiến (Tạm tính):</h3>
+            <h3 style={{ margin: 0, color: 'var(--muted)', fontSize: '15px', fontWeight: '700' }}>Tổng chi phí dự kiến (Tạm tính):</h3>
             <h2 style={{ margin: 0, color: '#10b981', fontSize: '24px', fontWeight: '900' }}>
-              {tongTien.toLocaleString('vi-VN')} ₫<span style={{ fontSize: '14px', color: '#8A7D72', fontWeight: 'normal' }}>/giờ</span>
+              {tongTien.toLocaleString('vi-VN')} ₫<span style={{ fontSize: '14px', color: 'var(--muted)', fontWeight: 'normal' }}>/giờ</span>
             </h2>
           </div>
 
@@ -88,12 +88,12 @@ const styles = {
     padding: '40px 20px',
     maxWidth: '850px',
     margin: '0 auto',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontFamily: "'Inter', sans-serif"
   },
   mainTitle: {
     textAlign: 'center',
-    color: '#1E293B',
+    color: 'var(--ink)',
     marginBottom: '35px',
     fontSize: '28px',
     fontWeight: '800',
@@ -103,34 +103,34 @@ const styles = {
     textAlign: 'center',
     padding: '60px 30px',
     backgroundColor: '#FFFFFF',
-    border: '1px dashed #E7DED2',
+    border: '1px dashed var(--line)',
     borderRadius: '16px',
     boxShadow: '0 10px 25px -5px rgba(0,0,0,0.3)'
   },
   backHomeBtn: {
     padding: '12px 24px',
-    backgroundColor: '#C05A3E', // Đồng bộ Sky Blue tinh tế
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)', // Đồng bộ Sky Blue tinh tế
+    color: 'var(--surface)',
     border: 'none',
     borderRadius: '8px',
     cursor: 'pointer',
     fontSize: '15px',
     fontWeight: '700',
     transition: 'all 0.2s',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   },
   cartCard: {
     backgroundColor: '#FFFFFF',
-    border: '1px solid #E7DED2',
+    border: '1px solid var(--line)',
     padding: '30px',
     borderRadius: '16px',
-    boxShadow: '0 20px 25px -5px rgba(0,0,0,0.3)'
+    boxShadow: 'var(--shadow)'
   },
   cartItem: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottom: '1px solid #E7DED2',
+    borderBottom: '1px solid var(--line)',
     paddingBottom: '20px',
     marginBottom: '20px',
     flexWrap: 'wrap',
@@ -146,19 +146,19 @@ const styles = {
     height: '64px',
     borderRadius: '12px', // Chuyển sang bo góc vuông hiện đại giống avatar trang chủ/favorites
     objectFit: 'cover',
-    border: '1px solid #E7DED2',
-    backgroundColor: '#FAF7F0'
+    border: '1px solid var(--line)',
+    backgroundColor: 'var(--surface)'
   },
   tutorName: {
     margin: '0 0 6px 0',
     fontSize: '18px',
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontWeight: '700',
     letterSpacing: '-0.3px'
   },
   tutorSubject: {
     margin: 0,
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontSize: '14px',
     fontWeight: '500'
   },
@@ -169,13 +169,13 @@ const styles = {
   },
   itemPrice: {
     margin: 0,
-    color: '#1E293B',
+    color: 'var(--ink)',
     fontSize: '18px',
     fontWeight: '700'
   },
   deleteBtn: {
     backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    color: '#f87171',
+    color: 'var(--danger)',
     border: '1px solid rgba(239, 68, 68, 0.25)',
     padding: '8px 14px',
     borderRadius: '6px',
@@ -190,21 +190,21 @@ const styles = {
     alignItems: 'center',
     marginTop: '35px',
     paddingTop: '25px',
-    borderTop: '2px dashed #E7DED2'
+    borderTop: '2px dashed var(--line)'
   },
   checkoutBtn: {
     width: '100%',
     padding: '16px',
     marginTop: '30px',
-    backgroundColor: '#C05A3E', // Đổi sang Sky Blue tương phản tốt, chữ tối trên nền sáng
-    color: '#FAF7F0',
+    backgroundColor: 'var(--blue)', // Đổi sang Sky Blue tương phản tốt, chữ tối trên nền sáng
+    color: 'var(--surface)',
     border: 'none',
     borderRadius: '8px',
     cursor: 'pointer',
     fontWeight: '700',
     fontSize: '16px',
     transition: 'all 0.2s',
-    boxShadow: '0 4px 14px rgba(192, 90, 62, 0.2)'
+    boxShadow: '0 4px 14px rgba(var(--blue-rgb), 0.2)'
   }
 };
 

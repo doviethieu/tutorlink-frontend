@@ -29,7 +29,7 @@ function RatingStars({ value = 0, onChange, size = 22 }) {
           <Star
             size={size}
             fill={active ? STAR_COLOR : 'transparent'}
-            color={active ? STAR_COLOR : '#CDBFAB'}
+            color={active ? STAR_COLOR : 'var(--line)'}
             strokeWidth={2.2}
           />
         );
@@ -183,11 +183,11 @@ export default function ReviewSection({ tutorId, studentId }) {
 
 const styles = {
   section: {
-    background: '#FFFDF8',
-    border: '1px solid #E8DDCD',
+    background: 'var(--surface)',
+    border: '1px solid var(--line)',
     borderRadius: 16,
     padding: 28,
-    color: '#1E293B',
+    color: 'var(--ink)',
     boxShadow: '0 16px 40px rgba(30, 41, 59, 0.08)',
   },
   header: {
@@ -200,14 +200,14 @@ const styles = {
     margin: 0,
     fontSize: 28,
     lineHeight: 1.15,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   summary: {
     display: 'flex',
     alignItems: 'center',
     gap: 10,
     marginTop: 10,
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     fontWeight: 700,
   },
   stars: {
@@ -227,17 +227,17 @@ const styles = {
     gap: 14,
   },
   reviewItem: {
-    border: '1px solid #EFE5D8',
+    border: '1px solid var(--line)',
     borderRadius: 12,
     padding: 16,
-    background: '#FAF7F0',
+    background: 'var(--surface)',
   },
   reviewTop: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   comment: {
     margin: '10px 0 0',
@@ -247,7 +247,7 @@ const styles = {
   reply: {
     margin: '12px 0 0',
     padding: 12,
-    borderLeft: '3px solid #C05A3E',
+    borderLeft: '3px solid var(--blue)',
     borderRadius: 8,
     background: '#FFF7ED',
     color: '#334155',
@@ -257,22 +257,22 @@ const styles = {
     gap: 12,
     marginTop: 24,
     paddingTop: 22,
-    borderTop: '1px solid #E8DDCD',
+    borderTop: '1px solid var(--line)',
   },
   formLabel: {
     fontWeight: 800,
-    color: '#1E293B',
+    color: 'var(--ink)',
   },
   textarea: {
     width: '100%',
     resize: 'vertical',
-    border: '1px solid #D8C8B6',
+    border: '1px solid var(--line)',
     borderRadius: 12,
     padding: '12px 14px',
     fontSize: 16,
-    color: '#1E293B',
+    color: 'var(--ink)',
     background: '#FFFFFF',
-    outlineColor: '#C05A3E',
+    outlineColor: 'var(--blue)',
     boxSizing: 'border-box',
   },
   submitButton: {
@@ -280,7 +280,7 @@ const styles = {
     border: 0,
     borderRadius: 10,
     padding: '11px 18px',
-    background: '#C05A3E',
+    background: 'var(--blue)',
     color: '#FFFFFF',
     fontWeight: 800,
     cursor: 'pointer',

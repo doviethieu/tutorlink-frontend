@@ -173,7 +173,7 @@ export default function ChiTietGiaSu() {
       <main style={styles.page}>
         <div style={styles.stateBox}>
           <h2 style={{ margin: '0 0 8px' }}>Không tìm thấy hồ sơ</h2>
-          <p style={{ margin: 0, color: '#5F6B7A' }}>{error || 'Hồ sơ này chưa tồn tại hoặc chưa được duyệt.'}</p>
+          <p style={{ margin: 0, color: 'var(--muted)' }}>{error || 'Hồ sơ này chưa tồn tại hoặc chưa được duyệt.'}</p>
           <button type="button" onClick={() => navigate('/tutors')} style={{ ...styles.primaryButton, marginTop: 20 }}>
             Quay lại danh sách gia sư
           </button>
@@ -190,8 +190,8 @@ export default function ChiTietGiaSu() {
           Danh sách gia sư
         </Link>
 
-        <section style={styles.hero}>
-          <div style={styles.heroInfo}>
+        <section className="tl-detail-grid" style={styles.hero}>
+          <div className="tl-detail-info" style={styles.heroInfo}>
             <img src={tutor.avatarUrl || tutor.image || FALLBACK_AVATAR} alt={tutor.name} style={styles.avatar} />
             <div style={{ minWidth: 0 }}>
               <div style={styles.badgeRow}>
@@ -226,14 +226,14 @@ export default function ChiTietGiaSu() {
           </aside>
         </section>
 
-        <section style={styles.statsGrid}>
+        <section className="tl-detail-stats" style={styles.statsGrid}>
           <div style={styles.stat}><Wallet size={20} /><strong>{money(tutor.price)}</strong><span>Học phí mỗi giờ</span></div>
           <div style={styles.stat}><Clock size={20} /><strong>{tutor.responseTime || 'Trong ngày'}</strong><span>Phản hồi dự kiến</span></div>
           <div style={styles.stat}><CheckCircle2 size={20} /><strong>{tutor.session_count || tutor.sessions || 0}</strong><span>Buổi đã hoàn thành</span></div>
           <div style={styles.stat}><GraduationCap size={20} /><strong>{levels.length || 'Nhiều'}</strong><span>Cấp độ hỗ trợ</span></div>
         </section>
 
-        <div style={styles.contentGrid}>
+        <div className="tl-detail-grid" style={styles.contentGrid}>
           <section style={styles.mainColumn}>
             <ProfileSection title="Giới Thiệu">
               <p style={styles.paragraph}>{tutor.description || tutor.bio || 'Gia sư chưa cập nhật phần giới thiệu chi tiết.'}</p>
@@ -352,8 +352,8 @@ function TimelineItem({ title, subtitle, body }) {
 const styles = {
   page: {
     minHeight: '100vh',
-    background: '#FAF7F0',
-    color: '#1E293B',
+    background: '#FFFFFF',
+    color: 'var(--ink)',
     padding: '36px 20px 56px',
     fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
   },
@@ -362,7 +362,7 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     gap: 6,
-    color: '#5F6B7A',
+    color: 'var(--muted)',
     textDecoration: 'none',
     fontWeight: 700,
     marginBottom: 18,
@@ -371,46 +371,46 @@ const styles = {
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr) 280px',
     gap: 22,
-    border: '1px solid #D8CBBB',
+    border: '1px solid var(--line)',
     borderRadius: 12,
     background: '#FFFFFF',
     padding: 24,
     boxShadow: '0 14px 32px rgba(30,41,59,0.08)',
   },
   heroInfo: { display: 'flex', gap: 22, alignItems: 'center', minWidth: 0 },
-  avatar: { width: 150, height: 150, borderRadius: 12, objectFit: 'cover', border: '2px solid #C05A3E' },
+  avatar: { width: 150, height: 150, borderRadius: 12, objectFit: 'cover', border: '2px solid var(--blue)' },
   badgeRow: { display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 },
   greenBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, color: '#047857', background: 'rgba(16,185,129,.12)', border: '1px solid rgba(16,185,129,.24)', padding: '5px 9px', borderRadius: 999, fontSize: 12, fontWeight: 800 },
-  orangeBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, color: '#C05A3E', background: 'rgba(192,90,62,.12)', border: '1px solid rgba(192,90,62,.24)', padding: '5px 9px', borderRadius: 999, fontSize: 12, fontWeight: 800 },
-  name: { margin: 0, color: '#1E293B', fontSize: 34, lineHeight: 1.15 },
-  headline: { margin: '8px 0 14px', color: '#C05A3E', fontWeight: 800 },
-  metaRow: { display: 'flex', flexWrap: 'wrap', gap: 14, color: '#1E293B', fontSize: 14 },
-  ratingLine: { display: 'inline-flex', alignItems: 'center', gap: 4, color: '#1E293B', fontWeight: 700 },
-  pricePanel: { borderLeft: '1px solid #D8CBBB', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 10 },
-  priceLabel: { color: '#5F6B7A', fontSize: 13, fontWeight: 700 },
-  price: { color: '#1E293B', fontSize: 30 },
-  priceSub: { color: '#5F6B7A', marginTop: -8 },
-  primaryButton: { display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: 8, border: 0, borderRadius: 10, background: '#C05A3E', color: '#FAF7F0', fontWeight: 800, padding: '12px 16px', cursor: 'pointer', textDecoration: 'none' },
-  secondaryButton: { display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: 8, border: '1px solid #7C6F64', borderRadius: 10, background: '#FFFFFF', color: '#1E293B', fontWeight: 800, padding: '12px 16px', cursor: 'pointer' },
+  orangeBadge: { display: 'inline-flex', alignItems: 'center', gap: 5, color: 'var(--blue)', background: 'rgba(18,102,189,.12)', border: '1px solid rgba(18,102,189,.24)', padding: '5px 9px', borderRadius: 999, fontSize: 12, fontWeight: 800 },
+  name: { margin: 0, color: 'var(--ink)', fontSize: 34, lineHeight: 1.15 },
+  headline: { margin: '8px 0 14px', color: 'var(--blue)', fontWeight: 800 },
+  metaRow: { display: 'flex', flexWrap: 'wrap', gap: 14, color: 'var(--ink)', fontSize: 14 },
+  ratingLine: { display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--ink)', fontWeight: 700 },
+  pricePanel: { borderLeft: '1px solid var(--line)', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 10 },
+  priceLabel: { color: 'var(--muted)', fontSize: 13, fontWeight: 700 },
+  price: { color: 'var(--ink)', fontSize: 30 },
+  priceSub: { color: 'var(--muted)', marginTop: -8 },
+  primaryButton: { display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: 8, border: 0, borderRadius: 10, background: 'var(--blue)', color: '#FFFFFF', fontWeight: 800, padding: '12px 16px', cursor: 'pointer', textDecoration: 'none' },
+  secondaryButton: { display: 'inline-flex', justifyContent: 'center', alignItems: 'center', gap: 8, border: '1px solid var(--muted)', borderRadius: 10, background: '#FFFFFF', color: 'var(--ink)', fontWeight: 800, padding: '12px 16px', cursor: 'pointer' },
   statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 14, margin: '18px 0' },
-  stat: { background: '#FFFFFF', border: '1px solid #D8CBBB', borderRadius: 10, padding: 16, display: 'flex', flexDirection: 'column', gap: 7, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
+  stat: { background: '#FFFFFF', border: '1px solid var(--line)', borderRadius: 10, padding: 16, display: 'flex', flexDirection: 'column', gap: 7, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
   contentGrid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: 18 },
   mainColumn: { display: 'flex', flexDirection: 'column', gap: 18 },
   sideColumn: { display: 'flex', flexDirection: 'column', gap: 18 },
-  section: { background: '#FFFFFF', border: '1px solid #D8CBBB', borderRadius: 10, padding: 22, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
-  sectionTitle: { margin: '0 0 16px', color: '#1E293B', fontSize: 18, textTransform: 'uppercase', letterSpacing: '.02em' },
-  paragraph: { margin: 0, color: '#1E293B', lineHeight: 1.75, whiteSpace: 'pre-line' },
-  muted: { color: '#5F6B7A', margin: 0, lineHeight: 1.6 },
+  section: { background: '#FFFFFF', border: '1px solid var(--line)', borderRadius: 10, padding: 22, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
+  sectionTitle: { margin: '0 0 16px', color: 'var(--ink)', fontSize: 18, textTransform: 'uppercase', letterSpacing: '.02em' },
+  paragraph: { margin: 0, color: 'var(--ink)', lineHeight: 1.75, whiteSpace: 'pre-line' },
+  muted: { color: 'var(--muted)', margin: 0, lineHeight: 1.6 },
   tagGroup: { display: 'flex', gap: 8, flexWrap: 'wrap' },
   tag: { borderRadius: 999, padding: '7px 10px', fontSize: 13, fontWeight: 800 },
-  orangeTag: { color: '#7A351F', background: 'rgba(192,90,62,.12)', border: '1px solid rgba(192,90,62,.28)' },
+  orangeTag: { color: 'var(--blue-hover)', background: 'rgba(18,102,189,.12)', border: '1px solid rgba(18,102,189,.28)' },
   greenTag: { color: '#047857', background: 'rgba(16,185,129,.12)', border: '1px solid rgba(16,185,129,.25)' },
   blueTag: { color: '#075985', background: 'rgba(14,165,233,.12)', border: '1px solid rgba(14,165,233,.25)' },
-  timelineItem: { borderLeft: '2px solid #C05A3E', padding: '0 0 2px 14px', marginBottom: 16, color: '#1E293B' },
+  timelineItem: { borderLeft: '2px solid var(--blue)', padding: '0 0 2px 14px', marginBottom: 16, color: 'var(--ink)' },
   slotList: { display: 'grid', gap: 10 },
-  slotButton: { textAlign: 'left', background: '#FAF7F0', color: '#1E293B', border: '1px solid #D8CBBB', borderRadius: 10, padding: 12, cursor: 'pointer' },
-  iconLine: { display: 'flex', alignItems: 'center', gap: 8, color: '#1E293B', fontWeight: 700 },
-  videoLink: { color: '#C05A3E', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', fontWeight: 800 },
-  reviewPanel: { marginTop: 18, background: '#FFFFFF', color: '#1E293B', border: '1px solid #D8CBBB', borderRadius: 10, padding: 22, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
-  stateBox: { maxWidth: 720, margin: '80px auto', background: '#FFFFFF', border: '1px solid #D8CBBB', borderRadius: 12, padding: 28, textAlign: 'center', boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
+  slotButton: { textAlign: 'left', background: '#FFFFFF', color: 'var(--ink)', border: '1px solid var(--line)', borderRadius: 10, padding: 12, cursor: 'pointer' },
+  iconLine: { display: 'flex', alignItems: 'center', gap: 8, color: 'var(--ink)', fontWeight: 700 },
+  videoLink: { color: 'var(--blue)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', fontWeight: 800 },
+  reviewPanel: { marginTop: 18, background: '#FFFFFF', color: 'var(--ink)', border: '1px solid var(--line)', borderRadius: 10, padding: 22, boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
+  stateBox: { maxWidth: 720, margin: '80px auto', background: '#FFFFFF', border: '1px solid var(--line)', borderRadius: 12, padding: 28, textAlign: 'center', boxShadow: '0 8px 20px rgba(30,41,59,0.06)' },
 };
