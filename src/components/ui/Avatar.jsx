@@ -60,7 +60,7 @@ function buildAvatarConfig(seed) {
     noseStyle: pick(['short', 'long', 'round'], 10),
     mouthStyle: pick(['laugh', 'smile', 'peace'], 11),
     shirtStyle: pick(['hoody', 'short', 'polo'], 12),
-    shirtColor: pick(['#0A66C2', '#057642', '#7C3AED', 'var(--line)', '#B45309'], 13),
+    shirtColor: pick(['#0A66C2', '#057642', '#7C3AED', '#D8E2ED', '#B45309'], 13),
     bgColor: pick(['#DCEBFA', '#DDF7EC', '#FDECC8', '#ECE7FF', '#FCE1E7'], 14),
     isGradient: true,
   };

@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ExampleDirectory } from '../../components/marketplace/TutorExamples';
+import { tutorExamples } from '../../data/tutorExamples';
 import { tutorService } from '../../services/tutor.service';
 
 export default function DanhSachGiaSu() {
   // --- KHU VỰC QUẢN LÝ TRẠNG THÁI (STATES) ---
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [params] = useSearchParams();
   const [tuKhoa, setTuKhoa] = useState(() => params.get('q') || '');
   const [monHocFilter, setMonHocFilter] = useState('all');
@@ -23,6 +26,7 @@ export default function DanhSachGiaSu() {
         setTutors(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error("Lỗi tải danh sách gia sư:", err);
+        setLoadError(true);
         setTutors([]);
       } finally {
         setLoading(false);
@@ -32,18 +36,21 @@ export default function DanhSachGiaSu() {
   }, []);
 
   // --- BỘ LỌC TÌM KIẾM THÔNG MINH (FILTER LOGIC) ---
-  const filteredTutors = tutors.filter(tutor => {
+  const matchesFilters = tutor => {
     const subjectsText = [tutor.subject, ...(tutor.subjects || [])].filter(Boolean).join(' ');
     const matchTuKhoa = (
       tutor.name?.toLowerCase().includes(tuKhoa.toLowerCase()) || 
       subjectsText.toLowerCase().includes(tuKhoa.toLowerCase()) ||
+      tutor.title?.toLowerCase().includes(tuKhoa.toLowerCase()) ||
       tutor.bio?.toLowerCase().includes(tuKhoa.toLowerCase())
     );
     
     const matchMonHoc = monHocFilter === 'all' || subjectsText.toLowerCase().includes(monHocFilter.toLowerCase());
     
     return matchTuKhoa && matchMonHoc;
-  });
+  };
+  const filteredTutors = tutors.filter(matchesFilters);
+  const examples = tutorExamples.filter(matchesFilters);
 
   return (
     <div style={styles.container}>
@@ -83,8 +90,10 @@ export default function DanhSachGiaSu() {
       {/* 3. KHU VỰC HIỂN THỊ THÔNG TIN CHÍNH */}
       {loading ? (
         <div style={styles.centerText}>⏳ Đang tải danh sách gia sư tinh tú...</div>
+      ) : loadError ? (
+        <p style={styles.centerText} role="status">Chưa tải được hồ sơ nhận đặt lịch. Vui lòng tải lại trang để thử lại.</p>
       ) : filteredTutors.length === 0 ? (
-        <div style={styles.centerText}>❌ Không tìm thấy gia sư nào phù hợp. Hãy thử môn học hoặc từ khóa khác.</div>
+        <div style={styles.centerText}>{examples.length ? 'Chưa có hồ sơ nhận đặt lịch cho tìm kiếm này.' : 'Không tìm thấy gia sư nào phù hợp. Hãy thử môn học hoặc từ khóa khác.'}</div>
       ) : (
         <div style={styles.grid}>
           {filteredTutors.map(tutor => (
@@ -145,6 +154,7 @@ export default function DanhSachGiaSu() {
           ))}
         </div>
       )}
+      <ExampleDirectory tutors={examples} />
     </div>
   );
 }
